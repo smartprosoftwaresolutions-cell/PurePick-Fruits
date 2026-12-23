@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PurePick Fruits - Nashik</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { font-family: sans-serif; background-color: #f4f7f5; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="pb-28 text-slate-800">
+
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-emerald-700 to-green-600 text-white shadow-md px-4 pt-3 pb-4 rounded-b-2xl">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-extrabold">🍏 PurePick Fruits</h1>
+        <p class="text-xs text-emerald-100">📍 Nashik • Delivery in 60 Mins</p>
+      </div>
+      <button onclick="openAdminModal()" class="bg-white/20 text-xs font-semibold px-3 py-1.5 rounded-full">⚙️ Rates</button>
+    </div>
+    <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="🔍 Search apple, banana, kiwi, mango..."
+      class="mt-3 w-full bg-white text-slate-800 text-sm rounded-xl px-4 py-2.5 focus:outline-none">
+  </header>
+
+  <div class="mx-4 mt-3 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 flex justify-between text-xs">
+    <span class="font-semibold text-amber-900" id="deliveryBannerText">🚚 Add ₹249 for FREE Delivery!</span>
+    <span class="bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded">FRESH100</span>
+  </div>
+
+  <div class="flex gap-2 overflow-x-auto no-scrollbar px-4 py-3">
+    <button onclick="setCategory('All', this)" class="cat-btn bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">All</button>
+    <button onclick="setCategory('Daily', this)" class="cat-btn bg-white text-slate-600 border px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">🍌 Daily</button>
+    <button onclick="setCategory('Exotic', this)" class="cat-btn bg-white text-slate-600 border px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">🥝 Exotic</button>
+    <button onclick="setCategory('Seasonal', this)" class="cat-btn bg-white text-slate-600 border px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">🥭 Seasonal</button>
+    <button onclick="setCategory('Bowls', this)" class="cat-btn bg-white text-slate-600 border px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap">🥗 Bowls</button>
+  </div>
+
+  <main class="px-4 grid grid-cols-2 gap-3" id="productGrid"></main>
+
+  <div id="floatingCart" class="hidden fixed bottom-4 left-4 right-4 z-40 bg-emerald-700 text-white rounded-2xl p-3.5 shadow-xl flex items-center justify-between" onclick="openCartModal()">
+    <div>
+      <p class="text-xs text-emerald-100"><span id="cartCount">0</span> Items</p>
+      <p class="text-base font-extrabold">₹<span id="cartTotal">0</span> <span class="text-xs font-normal" id="cartDeliveryTag"></span></p>
+    </div>
+    <div class="bg-white text-emerald-800 font-bold text-sm px-4 py-2 rounded-xl">View Cart ➔</div>
+  </div>
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-3xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h2 class="text-lg font-extrabold">🛒 Your Fruit Basket</h2>
+        <button onclick="closeCartModal()" class="text-slate-400 text-xl font-bold">✕</button>
+      </div>
+      <div id="cartItemsList" class="divide-y my-3 max-h-44 overflow-y-auto"></div>
+      <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1 mb-3 border">
+        <div class="flex justify-between"><span>Item Total</span><span class="font-bold">₹<span id="billItemTotal">0</span></span></div>
+        <div class="flex justify-between"><span>Delivery Fee</span><span class="font-bold text-emerald-600" id="billDeliveryFee">₹30</span></div>
+        <div class="flex justify-between text-sm font-extrabold border-t pt-1"><span>Grand Total</span><span>₹<span id="billGrandTotal">0</span></span></div>
+      </div>
+      <div class="space-y-2 text-sm">
+        <input type="text" id="custName" placeholder="Full Name *" class="w-full border rounded-xl px-3.5 py-2">
+        <input type="tel" id="custPhone" placeholder="Mobile Number *" class="w-full border rounded-xl px-3.5 py-2">
+        <textarea id="custAddress" rows="2" placeholder="Nashik Address & Landmark *" class="w-full border rounded-xl px-3.5 py-2"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="deliverySlot" class="border rounded-xl px-2.5 py-2 text-xs font-semibold bg-white">
+            <option value="Morning (7-10 AM)">🌅 Morning (7–10 AM)</option>
+            <option value="Evening (5-8 PM)">🌇 Evening (5–8 PM)</option>
+            <option value="Express (60 Mins)">⚡ Express (60 Mins)</option>
+          </select>
+          <select id="paymentMethod" onchange="toggleUpiInfo()" class="border rounded-xl px-2.5 py-2 text-xs font-semibold bg-white">
+            <option value="Cash on Delivery">💵 Cash on Delivery</option>
+            <option value="UPI (GPay/PhonePe)">📱 UPI (GPay/PhonePe)</option>
+          </select>
+        </div>
+        <div id="upiBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-xs text-emerald-900">
+          UPI ID: <strong id="displayUpiId"></strong> (Pay now or scan at delivery)
+        </div>
+        <button onclick="placeWhatsAppOrder()" class="w-full bg-green-600 text-white font-extrabold py-3 rounded-xl shadow-lg text-sm">📲 Place Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3 mb-3">
+        <h2 class="text-base font-extrabold">⚙️ Daily Mandi Rate Update</h2>
+        <button onclick="closeAdminModal()" class="text-slate-400 font-bold text-lg">✕</button>
+      </div>
+      <div id="adminList" class="space-y-2"></div>
+      <button onclick="saveAdminRates()" class="w-full bg-emerald-700 text-white font-bold py-2.5 rounded-xl mt-4 text-sm">Save Rates</button>
+    </div>
+  </div>
+  <script>
+    const CONFIG = { whatsappNumber: "918087868607", upiId: "8087868607@ybl", freeDeliveryMin: 249, deliveryCharge: 30, adminPin: "1234" };
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: "🍌", tag: "Fresh" },
+      { id: 2, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: "🍎", tag: "Bestseller" },
+      { id: 3, name: "Nagpur Orange (Santra)", cat: "Daily", pricePerKg: 90, unitType: "weight", img: "🍊", tag: "Juicy" },
+      { id: 4, name: "Nashik Green Grapes", cat: "Daily", pricePerKg: 80, unitType: "weight", img: "🍇", tag: "Local" },
+      { id: 5, name: "Fresh Papaya (Papita)", cat: "Daily", pricePerKg: 60, unitType: "weight", img: "🍈", tag: "Sweet" },
+      { id: 6, name: "Green Kiwi (3 Pcs)", cat: "Exotic", pricePerKg: 140, unitType: "pack", img: "🥝", tag: "Imported" },
+      { id: 7, name: "Pink Dragon Fruit", cat: "Exotic", pricePerKg: 220, unitType: "weight", img: "🐉", tag: "Superfood" },
+      { id: 8, name: "Strawberry Box", cat: "Exotic", pricePerKg: 180, unitType: "pack", img: "🍓", tag: "Fresh" },
+      { id: 9, name: "Hass Avocado (1 Pc)", cat: "Exotic", pricePerKg: 150, unitType: "pack", img: "🥑", tag: "Creamy" },
+      { id: 10, name: "Alphonso Mango", cat: "Seasonal", pricePerKg: 450, unitType: "dozen", img: "🥭", tag: "Premium" },
+      { id: 11, name: "Sweet Watermelon", cat: "Seasonal", pricePerKg: 40, unitType: "weight", img: "🍉", tag: "Fresh" },
+      { id: 12, name: "Mixed Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: "🥗", tag: "Ready" },
+      { id: 13, name: "Pomegranate Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: "🧃", tag: "Pure" }
+    ];
+    let products = JSON.parse(localStorage.getItem("purepick_products")) || DEFAULT_PRODUCTS;
+    let currentCategory = "All", selectedWeights = {}, cart = {};
+    document.getElementById("displayUpiId").innerText = CONFIG.upiId;
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => { b.className = "cat-btn bg-white text-slate-600 border px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap"; });
+      el.className = "cat-btn bg-emerald-600 text-white px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap";
+      renderProducts();
+    }
+    function selectWeight(id, mult) { selectedWeights[id] = mult; renderProducts(); }
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+      products.filter(p => (currentCategory === "All" || p.cat === currentCategory) && p.name.toLowerCase().includes(q)).forEach(p => {
+        const mult = selectedWeights[p.id] || (p.unitType === "weight" ? 0.5 : 1);
+        const price = Math.round(p.pricePerKg * mult);
+        const wLabel = p.unitType === "weight" ? (mult === 0.25 ? "250g" : mult === 0.5 ? "500g" : "1kg") : (p.unitType === "dozen" ? "1 Dozen" : "1 Pack");
+        const wBtns = p.unitType === "weight" ? `<div class="flex gap-1 my-2">${[0.25,0.5,1].map(m => `<button onclick="selectWeight(${p.id},${m})" class="px-1.5 py-0.5 text-[10px] rounded border ${mult===m?'bg-emerald-600 text-white font-bold':'bg-slate-50'}">${m===0.25?'250g':m===0.5?'500g':'1kg'}</button>`).join("")}</div>` : `<div class="my-2 text-[11px] font-semibold text-slate-500 bg-slate-100 inline-block px-2 py-0.5 rounded">${wLabel}</div>`;
+        grid.innerHTML += `<div class="bg-white rounded-2xl p-3 shadow-sm border flex flex-col justify-between"><div><span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">${p.tag}</span><div class="text-4xl text-center my-2">${p.img}</div><h3 class="font-bold text-xs">${p.name}</h3>${wBtns}</div><div class="flex items-center justify-between mt-1 pt-2 border-t"><span class="text-sm font-extrabold">₹${price}</span><button onclick="addToCart(${p.id},'${wLabel}',${price})" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">+ ADD</button></div></div>`;
+      });
+    }
+    function addToCart(id, weightLabel, price) {
+      const prod = products.find(p => p.id === id), key = `${id}_${weightLabel}`;
+      cart[key] ? cart[key].qty++ : cart[key] = { id, name: prod.name, weightLabel, price, qty: 1 };
+      updateCartUI();
+    }
+    function changeQty(key, d) {
+      if (!cart[key]) return; cart[key].qty += d;
+      if (cart[key].qty <= 0) delete cart[key];
+      updateCartUI(); renderCartItems();
+    }
+    function updateCartUI() {
+      const items = Object.values(cart), count = items.reduce((s, i) => s + i.qty, 0), total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const bar = document.getElementById("floatingCart");
+      if (!count) { bar.classList.add("hidden"); document.getElementById("deliveryBannerText").innerText = `🚚 Add ₹${CONFIG.freeDeliveryMin} for FREE Delivery!`; return; }
+      bar.classList.remove("hidden"); document.getElementById("cartCount").innerText = count; document.getElementById("cartTotal").innerText = total;
+      const rem = CONFIG.freeDeliveryMin - total;
+      document.getElementById("deliveryBannerText").innerText = rem > 0 ? `🚚 Add ₹${rem} more for FREE Delivery!` : `🎉 FREE Delivery Unlocked!`;
+      document.getElementById("cartDeliveryTag").innerText = rem > 0 ? `(+₹${CONFIG.deliveryCharge} del)` : `(FREE Del)`;
+    }
+    function openCartModal() { renderCartItems(); document.getElementById("cartModal").classList.remove("hidden"); }
+    function closeCartModal() { document.getElementById("cartModal").classList.add("hidden"); }
+    function renderCartItems() {
+      const entries = Object.entries(cart); if (!entries.length) return closeCartModal();
+      document.getElementById("cartItemsList").innerHTML = entries.map(([k, i]) => `<div class="py-2 flex justify-between items-center text-xs"><div><p class="font-bold">${i.name}</p><p class="text-slate-500">${i.weightLabel} • ₹${i.price}</p></div><div class="flex items-center gap-2"><button onclick="changeQty('${k}',-1)" class="w-6 h-6 bg-slate-100 rounded font-bold">-</button><span class="font-bold">${i.qty}</span><button onclick="changeQty('${k}',1)" class="w-6 h-6 bg-emerald-100 text-emerald-800 rounded font-bold">+</button></div></div>`).join("");
+      const itemTotal = entries.reduce((s, [, i]) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
+      document.getElementById("billItemTotal").innerText = itemTotal;
+      document.getElementById("billDeliveryFee").innerText = delFee === 0 ? "FREE" : `₹${delFee}`;
+      document.getElementById("billGrandTotal").innerText = itemTotal + delFee;
+    }
+    function toggleUpiInfo() { document.getElementById("upiBox").classList.toggle("hidden", !document.getElementById("paymentMethod").value.includes("UPI")); }
+    function placeWhatsAppOrder() {
+      const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
+      if (!n || !p || !a) return alert("Please fill Name, Mobile and Address.");
+      const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
+      let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
+      msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${document.getElementById("deliverySlot").value}%0A*Pay:* ${document.getElementById("paymentMethod").value}`;
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, "_blank");
+    }
+    function openAdminModal() {
+      if (prompt("Admin PIN (Default: 1234):") !== CONFIG.adminPin) return;
+      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div class="flex justify-between text-xs border-b pb-1.5"><span>${p.img} ${p.name}</span><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" class="w-16 border rounded px-1.5 py-0.5 text-right font-bold"></span></div>`).join("");
+      document.getElementById("adminModal").classList.remove("hidden");
+    }
+    function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
+    function saveAdminRates() {
+      products.forEach((p, i) => { const v = parseFloat(document.getElementById(`rate_${i}`).value); if (v > 0) p.pricePerKg = v; });
+      localStorage.setItem("purepick_products", JSON.stringify(products)); renderProducts(); closeAdminModal(); alert("Rates Updated!");
+    }
+    renderProducts();
+  </script>
+</body>
+</html>
