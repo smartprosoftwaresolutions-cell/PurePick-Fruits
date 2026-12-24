@@ -236,4 +236,65 @@
       document.getElementById("billGrandTotal").innerText = itemTotal + delFee;
     }
     function toggleUpiInfo() { document.getElementById("upiBox").classList.toggle("hidden", !document.getElementById("paymentMethod").value.includes("UPI")); }
-
+    async function placeWhatsAppOrder() {
+      const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
+      if (!n || !p || !a) return alert("Please fill Name, Mobile and Address.");
+      const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
+      if (itemTotal < 149) return alert("Minimum order amount is ₹149. Please add more fresh fruits!");
+      const slot = document.getElementById("deliverySlot").value, pay = document.getElementById("paymentMethod").value;
+      try {
+        const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
+        const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
+        orders.unshift({ time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), name: n, phone: p, addr: a, total: itemTotal + delFee, items: entries.map(i => `${i.name}(${i.weightLabel})x${i.qty}`).join(", "), slot, pay });
+        await fetch(ORDER_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orders: orders.slice(0, 50) }) });
+      } catch (e) {}
+      let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
+      msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${slot}%0A*Pay:* ${pay}`;
+      window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
+    }
+    function openAdminModal() {
+      if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
+      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding:6px 0;gap:4px;"><span style="flex:1;font-weight:600;">${p.fb||'🍏'} ${p.name}</span><input type="text" id="tag_${i}" value="${p.tag}" style="width:75px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:center;font-size:11px;"><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" style="width:55px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:right;font-weight:700;"></span></div>`).join("");
+      document.getElementById("adminModal").classList.remove("hidden");
+    }
+    function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
+    async function saveAdminRates() {
+      const mKey = prompt("Enter Master Key to Publish:");
+      if (!mKey) return;
+      products.forEach((p, i) => {
+        const v = parseFloat(document.getElementById(`rate_${i}`).value);
+        const t = document.getElementById(`tag_${i}`).value.trim();
+        if (v > 0) p.pricePerKg = v;
+        if (t) p.tag = t;
+      });
+      renderProducts(); closeAdminModal();
+      await fetch(CLOUD_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": mKey }, body: JSON.stringify({ products }) });
+      alert("Live Cloud Rates & Offers Updated for All Customers!");
+    }
+    function ringOrderBell() {
+      try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.2); o.stop(c.currentTime + 1.2); } catch (e) {}
+    }
+    async function checkLiveOrders(showAll) {
+      try {
+        const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
+        const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
+        if (showAll) return alert(orders.length ? orders.slice(0, 8).map((o, i) => `${i+1}. [${o.time}] ${o.name} (${o.phone})\n₹${o.total} | ${o.items}\n📍 ${o.addr}`).join("\n\n") : "Abhi tak koi order nahi aaya hai. Live Order Alert ON hai!");
+        if (lastOrderCount !== -1 && orders.length > lastOrderCount) {
+          const o = orders[0]; ringOrderBell();
+          alert(`🔔 NEW ORDER RECEIVED!\n\n👤 ${o.name} (${o.phone})\n💰 Total: ₹${o.total} (${o.pay})\n🛍️ ${o.items}\n📍 ${o.addr}\n⏰ ${o.slot}`);
+        }
+        lastOrderCount = orders.length;
+      } catch (e) {}
+    }
+    function openOrdersModal() {
+      if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
+      if (!orderWatchOn) { orderWatchOn = true; setInterval(() => checkLiveOrders(false), 10000); }
+      checkLiveOrders(true);
+    }
+    loadCloudRates();
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
+  </script>
+</body>
+</html>
