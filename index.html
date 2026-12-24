@@ -122,8 +122,19 @@
       <button onclick="saveAdminRates()" class="w-full bg-emerald-700 text-white font-bold py-2.5 rounded-xl mt-4 text-sm">Save Rates</button>
     </div>
   </div>
-  <script>
-    const CONFIG = { whatsappNumber: "918087868607", upiId: "8087868607@ybl", freeDeliveryMin: 249, deliveryCharge: 30, adminPin: "1234" };
+    <script>
+    const CONFIG = {
+      whatsappNumber: "918087868607",
+      upiId: "8087868607@ybl",
+      freeDeliveryMin: 249,
+      deliveryCharge: 30,
+      adminPin: "1234",
+      binId: "6b2c889d20bef432c7428f3d",
+      apiKey: "$2a$10$Z8ZKS3lARMpvafQctzsEDecR19rapWV4einT4o/euPLOQq9OqY8Te"
+    };
+
+    const CLOUD_URL = "https://" + "api.jsonbin.io/v3/b/" + CONFIG.binId;
+
     const DEFAULT_PRODUCTS = [
       { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: "🍌", tag: "Fresh" },
       { id: 2, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: "🍎", tag: "Bestseller" },
@@ -139,10 +150,20 @@
       { id: 12, name: "Mixed Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: "🥗", tag: "Ready" },
       { id: 13, name: "Pomegranate Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: "🧃", tag: "Pure" }
     ];
-    let products = JSON.parse(localStorage.getItem("purepick_products")) || DEFAULT_PRODUCTS;
+
+    let products = DEFAULT_PRODUCTS;
     let currentCategory = "All", selectedWeights = {}, cart = {};
     document.getElementById("displayUpiId").innerText = CONFIG.upiId;
 
+    async function loadCloudRates() {
+      if (CONFIG.binId.includes("APNI_")) return renderProducts();
+      try {
+        const res = await fetch(CLOUD_URL + "/latest", { headers: { "X-Master-Key": CONFIG.apiKey } });
+        const data = await res.json();
+        if (data.record && Array.isArray(data.record.products)) products = data.record.products;
+      } catch (e) {}
+      renderProducts();
+    }
     function setCategory(cat, el) {
       currentCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(b => { b.className = "cat-btn bg-white text-slate-600 border px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap"; });
@@ -198,18 +219,36 @@
       const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
       let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
       msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${document.getElementById("deliverySlot").value}%0A*Pay:* ${document.getElementById("paymentMethod").value}`;
-      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, "_blank");
+      window.open(`https://wa.me{CONFIG.whatsappNumber}?text=${msg}`, "_blank");
     }
     function openAdminModal() {
       if (prompt("Admin PIN (Default: 1234):") !== CONFIG.adminPin) return;
-      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div class="flex justify-between text-xs border-b pb-1.5"><span>${p.img} ${p.name}</span><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" class="w-16 border rounded px-1.5 py-0.5 text-right font-bold"></span></div>`).join("");
+      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div class="flex justify-between items-center text-xs border-b pb-1.5 gap-1"><span class="flex-1 font-semibold">${p.img} ${p.name}</span><input type="text" id="tag_${i}" value="${p.tag}" class="w-20 border rounded px-1.5 py-0.5 text-center text-[11px]" placeholder="Tag/Offer"><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" class="w-14 border rounded px-1 py-0.5 text-right font-bold"></span></div>`).join("");
       document.getElementById("adminModal").classList.remove("hidden");
     }
     function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
-    function saveAdminRates() {
-      products.forEach((p, i) => { const v = parseFloat(document.getElementById(`rate_${i}`).value); if (v > 0) p.pricePerKg = v; });
-      localStorage.setItem("purepick_products", JSON.stringify(products)); renderProducts(); closeAdminModal(); alert("Rates Updated!");
+    async function saveAdminRates() {
+      products.forEach((p, i) => {
+        const v = parseFloat(document.getElementById(`rate_${i}`).value);
+        const t = document.getElementById(`tag_${i}`).value.trim();
+        if (v > 0) p.pricePerKg = v;
+        if (t) p.tag = t;
+      });
+      renderProducts(); closeAdminModal();
+      if (!CONFIG.binId.includes("APNI_")) {
+        await fetch(CLOUD_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Master-Key": CONFIG.apiKey },
+          body: JSON.stringify({ products })
+        });
+      }
+      alert("Live Cloud Rates & Offers Updated for All Customers!");
     }
+    loadCloudRates();
+  </script>
+</body>
+</html>
+
     renderProducts();
   </script>
 </body>
