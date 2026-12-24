@@ -276,6 +276,9 @@
       alert("Live Cloud Rates & Offers Updated for All Customers!");
     }
     loadCloudRates();
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+
+    
   </script>
 </body>
 </html>
