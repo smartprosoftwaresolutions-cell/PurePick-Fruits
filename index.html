@@ -120,7 +120,7 @@
       upiId: "8087868607@ybl",
       freeDeliveryMin: 249,
       deliveryCharge: 30,
-      adminPin: "9890",
+      adminPin: "7574",
       binId: "6b2d21c927a63f3294d8268f",
       apiKey: "$2a$10$mWTn8R6tL2vX9qP4kY7zNu3eB1cM5wQ8rT0yU2iO4pA6sD8fG0hJ2"
     };
@@ -129,7 +129,7 @@
     const WIKI = "https://" + "commons.wikimedia.org/wiki/Special:FilePath/";
 
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: WIKI + "Bananas_white_background.jpg?width=300", fb: "🍌", tag: "Fresh" },
+     { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: WIKI + "Bananas_white_background.jpg?width=300", fb: "🍌", tag: "Fresh" },
       { id: 2, name: "Elaichi Banana (Yelakki)", cat: "Daily", pricePerKg: 70, unitType: "dozen", img: WIKI + "Baby_bananas.jpg?width=300", fb: "🍌", tag: "Sweet" },
       { id: 3, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: WIKI + "Red_Apple.jpg?width=300", fb: "🍎", tag: "Bestseller" },
       { id: 4, name: "Royal Gala Apple", cat: "Daily", pricePerKg: 220, unitType: "weight", img: WIKI + "Gala_apple.jpg?width=300", fb: "🍎", tag: "Crunchy" },
@@ -173,7 +173,7 @@
       { id: 42, name: "Mixed Fresh Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: WIKI + "Fruit_salad_1.jpg?width=300", fb: "🥗", tag: "Ready to Eat" },
       { id: 43, name: "Pure Bhagwa Anar Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: WIKI + "Pomegranate_juice.jpg?width=300", fb: "🧃", tag: "100% Natural" },
       { id: 44, name: "Fresh Mosambi Juice", cat: "Bowls", pricePerKg: 80, unitType: "pack", img: WIKI + "Orange_juice_1.jpg?width=300", fb: "🧃", tag: "No Sugar" }
-    ];
+    ]; 
 
     let products = DEFAULT_PRODUCTS, currentCategory = "All", selectedWeights = {}, cart = {}, lastOrderCount = -1, orderWatchOn = false;
     document.getElementById("displayUpiId").innerText = CONFIG.upiId;
