@@ -224,6 +224,93 @@
       if (cart[key].qty <= 0) delete cart[key];
       updateCartUI(); renderCartItems();
     }
+        const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: WIKI + "Bananas_white_background.jpg?width=300", fb: "🍌", tag: "Fresh" },
+      { id: 2, name: "Elaichi Banana (Yelakki)", cat: "Daily", pricePerKg: 70, unitType: "dozen", img: WIKI + "Baby_bananas.jpg?width=300", fb: "🍌", tag: "Sweet" },
+      { id: 3, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: WIKI + "Red_Apple.jpg?width=300", fb: "🍎", tag: "Bestseller" },
+      { id: 4, name: "Royal Gala Apple", cat: "Daily", pricePerKg: 220, unitType: "weight", img: WIKI + "Gala_apple.jpg?width=300", fb: "🍎", tag: "Crunchy" },
+      { id: 5, name: "Green Granny Smith Apple", cat: "Daily", pricePerKg: 240, unitType: "weight", img: WIKI + "Granny_smith_closeup.jpg?width=300", fb: "🍏", tag: "Imported" },
+      { id: 6, name: "Nagpur Orange (Santra)", cat: "Daily", pricePerKg: 90, unitType: "weight", img: WIKI + "Orange-Whole-%26-Split.jpg?width=300", fb: "🍊", tag: "Juicy" },
+      { id: 7, name: "Sweet Mosambi", cat: "Daily", pricePerKg: 80, unitType: "weight", img: WIKI + "Citrus_limetta.jpg?width=300", fb: "🍋", tag: "Fresh" },
+      { id: 8, name: "Kinnow Mandarin", cat: "Daily", pricePerKg: 85, unitType: "weight", img: WIKI + "Kinnow.jpg?width=300", fb: "🍊", tag: "Sweet" },
+      { id: 9, name: "Bhagwa Pomegranate (Anar)", cat: "Daily", pricePerKg: 150, unitType: "weight", img: WIKI + "Pomegranate_fruit_-_whole_and_piece_with_arils.jpg?width=300", fb: "🍎", tag: "Nashik Special" },
+      { id: 10, name: "Nashik Green Grapes", cat: "Daily", pricePerKg: 80, unitType: "weight", img: WIKI + "Table_grapes_on_white.jpg?width=300", fb: "🍇", tag: "Local Farm" },
+      { id: 11, name: "Nashik Black Grapes", cat: "Daily", pricePerKg: 110, unitType: "weight", img: WIKI + "Black_grapes.jpg?width=300", fb: "🍇", tag: "Seedless" },
+      { id: 12, name: "Fresh Papaya (Papita)", cat: "Daily", pricePerKg: 60, unitType: "weight", img: WIKI + "Papaya_cross_section_BNC.jpg?width=300", fb: "🍈", tag: "Ripe" },
+      { id: 13, name: "Pink Guava (Amrud)", cat: "Daily", pricePerKg: 75, unitType: "weight", img: WIKI + "Guava_ID.jpg?width=300", fb: "🍐", tag: "Fresh" },
+      { id: 14, name: "Pineapple (Ananas)", cat: "Daily", pricePerKg: 80, unitType: "pack", img: WIKI + "Pineapple_and_cross_section.jpg?width=300", fb: "🍍", tag: "Sweet" },
+      { id: 15, name: "Fresh Coconut (Nariyal)", cat: "Daily", pricePerKg: 45, unitType: "pack", img: WIKI + "Coconut_layers.jpg?width=300", fb: "🥥", tag: "Fresh" },
+      { id: 16, name: "Fresh Anjeer (Figs 250g)", cat: "Seasonal", pricePerKg: 140, unitType: "pack", img: WIKI + "Figs_fruit.jpg?width=300", fb: "🟣", tag: "Pune Special" },
+      { id: 17, name: "Dahanu Chikoo (Sapota)", cat: "Seasonal", pricePerKg: 80, unitType: "weight", img: WIKI + "Sapodilla_fruit.jpg?width=300", fb: "🥔", tag: "Sweet & Soft" },
+      { id: 18, name: "Desi Chikoo", cat: "Seasonal", pricePerKg: 65, unitType: "weight", img: WIKI + "Manilkara_zapota_fruit.jpg?width=300", fb: "🥔", tag: "Farm Fresh" },
+      { id: 19, name: "Golden Sitaphal (Custard Apple)", cat: "Seasonal", pricePerKg: 130, unitType: "weight", img: WIKI + "Sugar_apple_with_cross_section.jpg?width=300", fb: "🍏", tag: "Creamy" },
+      { id: 20, name: "Desi Sitaphal", cat: "Seasonal", pricePerKg: 100, unitType: "weight", img: WIKI + "Annona_squamosa_fruit.jpg?width=300", fb: "🍏", tag: "Local" },
+      { id: 21, name: "Shahi Litchi (500g Box)", cat: "Seasonal", pricePerKg: 180, unitType: "pack", img: WIKI + "Lychee_fruits_and_seed.jpg?width=300", fb: "🍒", tag: "Juicy" },
+      { id: 22, name: "Devgad Alphonso (Hapus)", cat: "Seasonal", pricePerKg: 550, unitType: "dozen", img: WIKI + "Alphonso_mango.jpg?width=300", fb: "🥭", tag: "King of Mango" },
+      { id: 23, name: "Kesar Mango", cat: "Seasonal", pricePerKg: 180, unitType: "weight", img: WIKI + "Gir_Kesar_Mango.jpg?width=300", fb: "🥭", tag: "Sweet" },
+      { id: 24, name: "Badami Mango", cat: "Seasonal", pricePerKg: 140, unitType: "weight", img: WIKI + "Mango_and_cross_section_edit.jpg?width=300", fb: "🥭", tag: "Juicy" },
+      { id: 25, name: "Dasheri Mango", cat: "Seasonal", pricePerKg: 150, unitType: "weight", img: WIKI + "Dasheri_mango.jpg?width=300", fb: "🥭", tag: "Aromatic" },
+      { id: 26, name: "Langra Mango", cat: "Seasonal", pricePerKg: 140, unitType: "weight", img: WIKI + "Langra_mango.jpg?width=300", fb: "🥭", tag: "Sweet" },
+      { id: 27, name: "Totapuri Mango (Raw/Kairi)", cat: "Seasonal", pricePerKg: 90, unitType: "weight", img: WIKI + "Totapuri_mango.jpg?width=300", fb: "🥭", tag: "Tangy" },
+      { id: 28, name: "Kiran Watermelon (Tarbooz)", cat: "Seasonal", pricePerKg: 40, unitType: "weight", img: WIKI + "Watermelon_cross_BNC.jpg?width=300", fb: "🍉", tag: "Fresh" },
+      { id: 29, name: "Muskmelon (Kharbooja)", cat: "Seasonal", pricePerKg: 55, unitType: "weight", img: WIKI + "Cantaloupe_and_cross_section.jpg?width=300", fb: "🍈", tag: "Sweet" },
+      { id: 30, name: "Apple Ber (Bor)", cat: "Seasonal", pricePerKg: 70, unitType: "weight", img: WIKI + "Ziziphus_mauritiana_fruits.jpg?width=300", fb: "🍏", tag: "Crunchy" },
+      { id: 31, name: "Black Jamun (250g)", cat: "Seasonal", pricePerKg: 120, unitType: "pack", img: WIKI + "Syzygium_cumini_fruit.jpg?width=300", fb: "🫐", tag: "Seasonal" },
+      { id: 32, name: "Sweet Tamarind (Imli Box)", cat: "Seasonal", pricePerKg: 110, unitType: "pack", img: WIKI + "Tamarind_fruits.jpg?width=300", fb: "🫘", tag: "Imported" },
+      { id: 33, name: "Zespri Green Kiwi (3 Pcs)", cat: "Exotic", pricePerKg: 140, unitType: "pack", img: WIKI + "Kiwi_aka.jpg?width=300", fb: "🥝", tag: "Imported" },
+      { id: 34, name: "Pink Dragon Fruit", cat: "Exotic", pricePerKg: 220, unitType: "weight", img: WIKI + "Pitaya_cross_section_ed2.jpg?width=300", fb: "🐉", tag: "Nashik Farm" },
+      { id: 35, name: "Kalwan Strawberry Box", cat: "Exotic", pricePerKg: 160, unitType: "pack", img: WIKI + "Strawberry_BNC.jpg?width=300", fb: "🍓", tag: "Fresh Box" },
+      { id: 36, name: "Hass Avocado (1 Pc)", cat: "Exotic", pricePerKg: 150, unitType: "pack", img: WIKI + "Avocado_Hass_-_single_and_halved.jpg?width=300", fb: "🥑", tag: "Creamy" },
+      { id: 37, name: "Imported Blueberry Box", cat: "Exotic", pricePerKg: 260, unitType: "pack", img: WIKI + "Blueberries.jpg?width=300", fb: "🫐", tag: "Superfood" },
+      { id: 38, name: "Pear Babugosha (Nashpati)", cat: "Exotic", pricePerKg: 130, unitType: "weight", img: WIKI + "Pear_DS.jpg?width=300", fb: "🍐", tag: "Juicy" },
+      { id: 39, name: "Plum (Aloo Bukhara)", cat: "Exotic", pricePerKg: 190, unitType: "weight", img: WIKI + "Plums_on_white.jpg?width=300", fb: "🍑", tag: "Sweet-Tart" },
+      { id: 40, name: "Kimia Dates (Khajur 500g)", cat: "Exotic", pricePerKg: 240, unitType: "pack", img: WIKI + "Dates_on_white.jpg?width=300", fb: "🌴", tag: "Soft & Sweet" },
+      { id: 41, name: "Medjool Dates (250g)", cat: "Exotic", pricePerKg: 320, unitType: "pack", img: WIKI + "Medjool_dates.jpg?width=300", fb: "🌴", tag: "Royal" },
+      { id: 42, name: "Mixed Fresh Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: WIKI + "Fruit_salad_1.jpg?width=300", fb: "🥗", tag: "Ready to Eat" },
+      { id: 43, name: "Pure Bhagwa Anar Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: WIKI + "Pomegranate_juice.jpg?width=300", fb: "🧃", tag: "100% Natural" },
+      { id: 44, name: "Fresh Mosambi Juice", cat: "Bowls", pricePerKg: 80, unitType: "pack", img: WIKI + "Orange_juice_1.jpg?width=300", fb: "🧃", tag: "No Sugar" }
+    ];
+    let products = DEFAULT_PRODUCTS, currentCategory = "All", selectedWeights = {}, cart = {}, lastOrderCount = -1, orderWatchOn = false;
+    document.getElementById("displayUpiId").innerText = CONFIG.upiId;
+
+    async function loadCloudRates() {
+      try {
+        const res = await fetch(CLOUD_URL + "/latest", { headers: { "X-Access-Key": CONFIG.apiKey } });
+        const data = await res.json();
+        if (data.record && Array.isArray(data.record.products)) products = data.record.products;
+      } catch (e) {}
+      renderProducts();
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderProducts();
+    }
+    function selectWeight(id, mult) { selectedWeights[id] = mult; renderProducts(); }
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+      products.filter(p => (currentCategory === "All" || p.cat === currentCategory) && p.name.toLowerCase().includes(q)).forEach(p => {
+        const mult = selectedWeights[p.id] || (p.unitType === "weight" ? 0.5 : 1);
+        const price = Math.round(p.pricePerKg * mult);
+        const wLabel = p.unitType === "weight" ? (mult === 0.25 ? "250g" : mult === 0.5 ? "500g" : "1kg") : (p.unitType === "dozen" ? "1 Dozen" : "1 Pack");
+        const wBtns = p.unitType === "weight" ? `<div class="w-row">${[0.25,0.5,1].map(m => `<button onclick="selectWeight(${p.id},${m})" class="w-btn ${mult===m?'active':''}">${m===0.25?'250g':m===0.5?'500g':'1kg'}</button>`).join("")}</div>` : `<div style="margin:8px 0;font-size:11px;font-weight:600;color:#64748b;background:#f1f5f9;display:inline-block;padding:2px 8px;border-radius:6px;">${wLabel}</div>`;
+        grid.innerHTML += `<div class="card"><div><span class="tag">${p.tag}</span><img src="${p.img}" onerror="this.outerHTML='<div class=emoji>'+('${p.fb||'🍏'}')+'</div>'" style="width:100%;height:95px;object-fit:cover;border-radius:10px;margin:8px 0;" loading="lazy"><h3>${p.name}</h3>${wBtns}</div><div class="p-row"><span style="font-size:15px;font-weight:800;">₹${price}</span><button onclick="addToCart(${p.id},'${wLabel}',${price})" class="add-btn">+ ADD</button></div></div>`;
+      });
+    }
+    function addToCart(id, weightLabel, price) {
+      const prod = products.find(p => p.id === id), key = `${id}_${weightLabel}`;
+      cart[key] ? cart[key].qty++ : cart[key] = { id, name: prod.name, weightLabel, price, qty: 1 };
+      updateCartUI();
+    }
+    function changeQty(key, d) {
+      if (!cart[key]) return; cart[key].qty += d;
+      if (cart[key].qty <= 0) delete cart[key];
+      updateCartUI(); renderCartItems();
+    }
     function updateCartUI() {
       const items = Object.values(cart), count = items.reduce((s, i) => s + i.qty, 0), total = items.reduce((s, i) => s + i.price * i.qty, 0);
       const bar = document.getElementById("floatingCart");
@@ -244,18 +331,25 @@
       document.getElementById("billGrandTotal").innerText = itemTotal + delFee;
     }
     function toggleUpiInfo() { document.getElementById("upiBox").classList.toggle("hidden", !document.getElementById("paymentMethod").value.includes("UPI")); }
-    function placeWhatsAppOrder() {
+    async function placeWhatsAppOrder() {
       const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
       if (!n || !p || !a) return alert("Please fill Name, Mobile and Address.");
       const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
       if (itemTotal < 149) return alert("Minimum order amount is ₹149. Please add more fresh fruits!");
+      const slot = document.getElementById("deliverySlot").value, pay = document.getElementById("paymentMethod").value;
+      try {
+        const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
+        const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
+        orders.unshift({ time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), name: n, phone: p, addr: a, total: itemTotal + delFee, items: entries.map(i => `${i.name}(${i.weightLabel})x${i.qty}`).join(", "), slot, pay });
+        await fetch(ORDER_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orders: orders.slice(0, 50) }) });
+      } catch (e) {}
       let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
-      msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${document.getElementById("deliverySlot").value}%0A*Pay:* ${document.getElementById("paymentMethod").value}`;
+      msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${slot}%0A*Pay:* ${pay}`;
       window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
     }
     function openAdminModal() {
       if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
-      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding:6px 0;gap:4px;"><span style="flex:1;font-weight:600;">${p.img} ${p.name}</span><input type="text" id="tag_${i}" value="${p.tag}" style="width:75px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:center;font-size:11px;"><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" style="width:55px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:right;font-weight:700;"></span></div>`).join("");
+      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding:6px 0;gap:4px;"><span style="flex:1;font-weight:600;">${p.fb||'🍏'} ${p.name}</span><input type="text" id="tag_${i}" value="${p.tag}" style="width:75px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:center;font-size:11px;"><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" style="width:55px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:right;font-weight:700;"></span></div>`).join("");
       document.getElementById("adminModal").classList.remove("hidden");
     }
     function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
@@ -269,33 +363,9 @@
         if (t) p.tag = t;
       });
       renderProducts(); closeAdminModal();
-      await fetch(CLOUD_URL, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json", "X-Master-Key": mKey },
-        body: JSON.stringify({ products })
-      });
+      await fetch(CLOUD_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": mKey }, body: JSON.stringify({ products }) });
       alert("Live Cloud Rates & Offers Updated for All Customers!");
     }
-    loadCloudRates();
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-        document.addEventListener('contextmenu', e => e.preventDefault());
-    if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
-        const ORDER_URL = "https://" + "api.jsonbin.io/v3/b/6b2d260c27a63f3294d82fac";
-    let lastOrderCount = -1, orderWatchOn = false;
-    const origPlaceOrder = placeWhatsAppOrder;
-    placeWhatsAppOrder = async function() {
-      const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
-      const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0);
-      if (n && p && a && itemTotal >= 149) {
-        try {
-          const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
-          const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
-          orders.unshift({ time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), name: n, phone: p, addr: a, total: itemTotal + (itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge), items: entries.map(i => `${i.name}(${i.weightLabel})x${i.qty}`).join(", "), slot: document.getElementById("deliverySlot").value, pay: document.getElementById("paymentMethod").value });
-          await fetch(ORDER_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orders: orders.slice(0, 50) }) });
-        } catch (e) {}
-      }
-      origPlaceOrder();
-    };
     function ringOrderBell() {
       try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.2); o.stop(c.currentTime + 1.2); } catch (e) {}
     }
@@ -303,7 +373,7 @@
       try {
         const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
         const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
-        if (showAll) return alert(orders.length ? orders.slice(0, 8).map((o, i) => `${i+1}. [${o.time}] ${o.name} (${o.phone})\n₹${o.total} | ${o.items}\n📍 ${o.addr}`).join("\n\n") : "Abhi tak koi order nahi aaya hai. Live Alert ON hai!");
+        if (showAll) return alert(orders.length ? orders.slice(0, 8).map((o, i) => `${i+1}. [${o.time}] ${o.name} (${o.phone})\n₹${o.total} | ${o.items}\n📍 ${o.addr}`).join("\n\n") : "Abhi tak koi order nahi aaya hai. Live Order Alert ON hai!");
         if (lastOrderCount !== -1 && orders.length > lastOrderCount) {
           const o = orders[0]; ringOrderBell();
           alert(`🔔 NEW ORDER RECEIVED!\n\n👤 ${o.name} (${o.phone})\n💰 Total: ₹${o.total} (${o.pay})\n🛍️ ${o.items}\n📍 ${o.addr}\n⏰ ${o.slot}`);
@@ -316,11 +386,10 @@
       if (!orderWatchOn) { orderWatchOn = true; setInterval(() => checkLiveOrders(false), 10000); }
       checkLiveOrders(true);
     }
-
+    loadCloudRates();
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
   </script>
 </body>
 </html>
-
-
-
-    
