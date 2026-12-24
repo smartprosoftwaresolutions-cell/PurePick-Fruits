@@ -2,58 +2,54 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PurePick Fruits - Nashik</title>
-    <link rel="manifest" href="manifest.json">
-  
+  <link rel="manifest" href="manifest.json">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f2f6f3; color: #1e293b; padding-bottom: 90px; }
     .hidden { display: none !important; }
-    header { position: sticky; top: 0; z-index: 30; background: linear-gradient(135deg, #047857, #16a34a); color: #fff; padding: 14px 16px 16px; border-radius: 0 0 22px 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-    header > div { display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 20px; font-weight: 800; }
-    header p { font-size: 12px; color: #d1fae5; margin-top: 2px; }
-    header button { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    #searchInput { width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: none; font-size: 14px; outline: none; }
-    #promoBar { margin: 12px 16px 0; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #78350f; font-weight: 600; }
-    #promoBar span:last-child { background: #fde68a; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
-    #catBar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; }
-    .cat-btn { padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #e2e8f0; background: #fff; color: #475569; white-space: nowrap; }
-    .cat-btn.active { background: #059669 !important; color: #fff !important; border-color: #059669 !important; font-weight: 700; }
-    #productGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
-    .card { background: #fff; border-radius: 16px; padding: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
-    .tag { font-size: 10px; font-weight: 700; background: #ecfdf5; color: #047857; padding: 3px 8px; border-radius: 12px; align-self: flex-start; }
-    .emoji { font-size: 42px; text-align: center; margin: 10px 0; }
+    header { position: sticky; top: 0; z-index: 40; background: linear-gradient(135deg, #065f46, #047857); color: #fff; padding: 12px 14px 16px; border-radius: 0 0 22px 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    #searchInput { width: 100%; margin-top: 10px; padding: 9px 14px; border-radius: 12px; border: none; font-size: 13px; outline: none; }
+    #promoBar { margin: 10px 14px 0; background: #fef3c7; border: 1px solid #fde68a; border-radius: 12px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #92400e; font-weight: 600; }
+    #promoBar span:last-child { background: #f59e0b; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 10px; }
+    #catBar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px; scrollbar-width: none; }
+    .cat-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .cat-btn.active { background: #059669 !important; color: #fff !important; border-color: #059669 !important; }
+    #productGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; }
+    .card { background: #fff; border-radius: 16px; padding: 10px; border: 1px solid #f1f5f9; box-shadow: 0 2px 6px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { font-size: 10px; font-weight: 700; background: #ecfdf5; color: #059669; padding: 2px 8px; border-radius: 20px; align-self: flex-start; }
+    .emoji { font-size: 42px; text-align: center; margin: 12px 0; }
     .card h3 { font-size: 13px; font-weight: 700; color: #1e293b; }
     .w-row { display: flex; gap: 4px; margin: 8px 0; }
-    .w-btn { flex: 1; font-size: 10px; padding: 4px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; }
-    .w-btn.active { background: #059669; color: #fff; border-color: #059669; font-weight: 700; }
-    .p-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    .add-btn { background: #059669; color: #fff; border: none; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; }
-    #floatingCart { position: fixed; bottom: 14px; left: 16px; right: 16px; z-index: 40; background: #047857; color: #fff; padding: 12px 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px rgba(4,120,87,0.35); }
+    .w-btn { flex: 1; font-size: 10px; padding: 4px 0; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc; font-weight: 600; }
+    .w-btn.active { background: #059669; color: #fff; border-color: #059669; }
+    .p-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #f8fafc; }
+    .add-btn { background: #059669; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+    #floatingCart { position: fixed; bottom: 14px; left: 14px; right: 14px; background: #064e3b; color: #fff; border-radius: 16px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 45; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
     .modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.6); display: flex; align-items: flex-end; justify-content: center; }
-    .modal-box { background: #fff; width: 100%; max-width: 450px; border-radius: 24px 24px 0 0; padding: 20px; max-height: 90vh; overflow-y: auto; }
-    .modal input, .modal textarea, .modal select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
-    .green-btn { width: 100%; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; margin-top: 6px; }
+    .modal-box { background: #fff; width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 18px; max-height: 90vh; overflow-y: auto; }
+    .modal input, .modal textarea, .modal select { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; font-size: 13px; margin-top: 8px; }
+    .green-btn { width: 100%; background: #16a34a; color: #fff; border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 800; margin-top: 14px; }
   </style>
 </head>
 <body>
-
   <header>
-    <div>
-      <div>
-              <h1 style="display:flex;align-items:center;gap:8px;"><img src="purepick.png" style="width:34px;height:34px;border-radius:10px;background:#fff;padding:2px;"> PurePick Fruits</h1>
-        
-        <p>📍 Nashik • Delivery in 60 Mins</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="purepick.png" style="width:36px;height:36px;border-radius:10px;background:#fff;padding:2px;flex-shrink:0;">
+        <div>
+          <h1 style="font-size:16px;white-space:nowrap;">PurePick Fruits</h1>
+          <p style="font-size:10px;opacity:0.9;">📍 Nashik • 60 Mins Delivery</p>
+        </div>
       </div>
-              <div><button onclick="openOrdersModal()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:600;margin-right:4px;">🔔 Orders</button>
-                
-      <button onclick="openAdminModal()">⚙️ Rates</button>
+      <div style="display:flex;gap:5px;flex-shrink:0;">
+        <button onclick="openOrdersModal()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 8px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap;">🔔 Orders</button>
+        <button onclick="openAdminModal()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 8px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap;">⚙️ Rates</button>
+      </div>
     </div>
-    <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="🔍 Search apple, banana, kiwi, mango...">
+    <input type="text" id="searchInput" onkeyup="renderProducts()" placeholder="🔍 Search apple, banana, kiwi...">
   </header>
-
   <div id="promoBar">
     <span id="deliveryBannerText">🚚 Add ₹249 for FREE Delivery!</span>
     <span>FRESH100</span>
@@ -71,53 +67,51 @@
 
   <div id="floatingCart" class="hidden" onclick="openCartModal()">
     <div>
-      <p style="font-size:12px;opacity:0.9;"><span id="cartCount">0</span> Items</p>
-      <p style="font-size:16px;font-weight:800;">₹<span id="cartTotal">0</span> <span style="font-size:11px;font-weight:400;" id="cartDeliveryTag"></span></p>
+      <p style="font-size:10px;color:#6ee7b7;"><span id="cartCount">0</span> ITEMS ADDED</p>
+      <p style="font-size:15px;font-weight:800;">₹<span id="cartTotal">0</span> <span id="cartDeliveryTag" style="font-size:11px;font-weight:400;"></span></p>
     </div>
-    <div style="background:#fff;color:#047857;padding:8px 14px;border-radius:12px;font-weight:800;font-size:13px;">View Cart ➔</div>
+    <span style="background:#10b981;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;">View Cart ➔</span>
   </div>
 
   <div id="cartModal" class="modal hidden">
     <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
-        <h2 style="font-size:18px;font-weight:800;">🛒 Your Fruit Basket</h2>
-        <button onclick="closeCartModal()" style="background:none;border:none;font-size:20px;font-weight:700;color:#64748b;">✕</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">
+        <h2 style="font-size:16px;">Your Fruit Basket</h2>
+        <button onclick="closeCartModal()" style="border:none;background:#f1f5f9;width:28px;height:28px;border-radius:50%;font-weight:800;">✕</button>
       </div>
-      <div id="cartItemsList" style="margin:10px 0;max-height:180px;overflow-y:auto;"></div>
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;font-size:12px;margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Item Total</span><strong>₹<span id="billItemTotal">0</span></strong></div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Delivery Fee</span><strong style="color:#059669;" id="billDeliveryFee">₹30</strong></div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;border-top:1px solid #e2e8f0;padding-top:6px;"><span>Grand Total</span><span>₹<span id="billGrandTotal">0</span></span></div>
+      <div id="cartItemsList" style="margin:10px 0;"></div>
+      <div style="background:#f8fafc;padding:10px;border-radius:12px;font-size:12px;line-height:1.8;">
+        <div style="display:flex;justify-content:space-between;"><span>Items Total</span><span>₹<span id="billItemTotal">0</span></span></div>
+        <div style="display:flex;justify-content:space-between;"><span>Delivery Fee</span><span id="billDeliveryFee" style="color:#059669;font-weight:700;">FREE</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;border-top:1px solid #e2e8f0;padding-top:4px;margin-top:4px;"><span>To Pay</span><span>₹<span id="billGrandTotal">0</span></span></div>
       </div>
       <input type="text" id="custName" placeholder="Full Name *">
       <input type="tel" id="custPhone" placeholder="Mobile Number *">
-      <textarea id="custAddress" rows="2" placeholder="Nashik Address & Landmark *"></textarea>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <select id="deliverySlot">
-          <option value="Morning (7-10 AM)">🌅 Morning (7–10 AM)</option>
-          <option value="Evening (5-8 PM)">🌇 Evening (5–8 PM)</option>
-          <option value="Express (60 Mins)">⚡ Express (60 Mins)</option>
-        </select>
-        <select id="paymentMethod" onchange="toggleUpiInfo()">
-          <option value="Cash on Delivery">💵 Cash on Delivery</option>
-          <option value="UPI (GPay/PhonePe)">📱 UPI (GPay/PhonePe)</option>
-        </select>
-      </div>
-      <div id="upiBox" class="hidden" style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px;font-size:12px;color:#065f46;margin-bottom:8px;">
-        UPI ID: <strong id="displayUpiId"></strong> (Pay now or scan at delivery)
+      <textarea id="custAddress" rows="2" placeholder="Full Nashik Address & Landmark *"></textarea>
+      <select id="deliverySlot">
+        <option value="Morning (7 AM - 10 AM)">🌅 Morning (7 AM - 10 AM)</option>
+        <option value="Evening (5 PM - 8 PM)">🌇 Evening (5 PM - 8 PM)</option>
+        <option value="Express (Within 60 Mins)">⚡ Express (Within 60 Mins)</option>
+      </select>
+      <select id="paymentMethod" onchange="toggleUpiInfo()">
+        <option value="Cash on Delivery (COD)">💵 Cash on Delivery (COD)</option>
+        <option value="UPI (GPay / PhonePe / Paytm)">📱 UPI (GPay / PhonePe / Paytm)</option>
+      </select>
+      <div id="upiBox" class="hidden" style="background:#eff6ff;padding:8px;border-radius:8px;font-size:11px;color:#1e40af;margin-top:6px;">
+        Pay via UPI ID: <strong id="displayUpiId"></strong> & share screenshot on WhatsApp.
       </div>
       <button onclick="placeWhatsAppOrder()" class="green-btn">📲 Place Order on WhatsApp</button>
     </div>
   </div>
 
-  <div id="adminModal" class="modal hidden" style="align-items:center;padding:16px;">
-    <div class="modal-box" style="border-radius:20px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:10px;">
-        <h2 style="font-size:16px;font-weight:800;">⚙️ Live Mandi Rate & Offer Update</h2>
-        <button onclick="closeAdminModal()" style="background:none;border:none;font-size:20px;font-weight:700;color:#64748b;">✕</button>
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">
+        <h2 style="font-size:16px;">⚙️ Live Rates & Offers</h2>
+        <button onclick="closeAdminModal()" style="border:none;background:#f1f5f9;width:28px;height:28px;border-radius:50%;font-weight:800;">✕</button>
       </div>
-      <div id="adminList" style="max-height:55vh;overflow-y:auto;"></div>
-      <button onclick="saveAdminRates()" class="green-btn">☁️ Save & Publish Live</button>
+      <div id="adminList" style="margin:10px 0;"></div>
+      <button onclick="saveAdminRates()" class="green-btn" style="background:#059669;">☁️ Save & Publish Live</button>
     </div>
   </div>
   <script>
@@ -128,10 +122,12 @@
       deliveryCharge: 30,
       adminPin: "9890",
       binId: "6b2d21c927a63f3294d8268f",
-      
-      apiKey: "$2a$10$mWTnRMHbZkhP9M5rnGBBMe2cPsPKLDgCDc/e18peRZpUhfIQcH2VG"
+      apiKey: "$2a$10$mWTn8R6tL2vX9qP4kY7zNu3eB1cM5wQ8rT0yU2iO4pA6sD8fG0hJ2"
     };
+    const CLOUD_URL = "https://" + "api.jsonbin.io/v3/b/" + CONFIG.binId;
+    const ORDER_URL = "https://" + "api.jsonbin.io/v3/b/6b2d260c27a63f3294d82fac";
     const WIKI = "https://" + "commons.wikimedia.org/wiki/Special:FilePath/";
+
     const DEFAULT_PRODUCTS = [
       { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: WIKI + "Bananas_white_background.jpg?width=300", fb: "🍌", tag: "Fresh" },
       { id: 2, name: "Elaichi Banana (Yelakki)", cat: "Daily", pricePerKg: 70, unitType: "dozen", img: WIKI + "Baby_bananas.jpg?width=300", fb: "🍌", tag: "Sweet" },
@@ -179,97 +175,6 @@
       { id: 44, name: "Fresh Mosambi Juice", cat: "Bowls", pricePerKg: 80, unitType: "pack", img: WIKI + "Orange_juice_1.jpg?width=300", fb: "🧃", tag: "No Sugar" }
     ];
 
-    const CLOUD_URL = "https://" + "api.jsonbin.io/v3/b/" + CONFIG.binId;
-    
-
-    let products = DEFAULT_PRODUCTS, currentCategory = "All", selectedWeights = {}, cart = {};
-    document.getElementById("displayUpiId").innerText = CONFIG.upiId;
-
-    async function loadCloudRates() {
-      try {
-        const res = await fetch(CLOUD_URL + "/latest", { headers: { "X-Access-Key": CONFIG.apiKey } });
-        const data = await res.json();
-        if (data.record && Array.isArray(data.record.products)) products = data.record.products;
-      } catch (e) {}
-      renderProducts();
-    }
-
-    function setCategory(cat, el) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      renderProducts();
-    }
-    function selectWeight(id, mult) { selectedWeights[id] = mult; renderProducts(); }
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const grid = document.getElementById("productGrid");
-      grid.innerHTML = "";
-      products.filter(p => (currentCategory === "All" || p.cat === currentCategory) && p.name.toLowerCase().includes(q)).forEach(p => {
-        const mult = selectedWeights[p.id] || (p.unitType === "weight" ? 0.5 : 1);
-        const price = Math.round(p.pricePerKg * mult);
-        const wLabel = p.unitType === "weight" ? (mult === 0.25 ? "250g" : mult === 0.5 ? "500g" : "1kg") : (p.unitType === "dozen" ? "1 Dozen" : "1 Pack");
-        const wBtns = p.unitType === "weight" ? `<div class="w-row">${[0.25,0.5,1].map(m => `<button onclick="selectWeight(${p.id},${m})" class="w-btn ${mult===m?'active':''}">${m===0.25?'250g':m===0.5?'500g':'1kg'}</button>`).join("")}</div>` : `<div style="margin:8px 0;font-size:11px;font-weight:600;color:#64748b;background:#f1f5f9;display:inline-block;padding:2px 8px;border-radius:6px;">${wLabel}</div>`;
-                grid.innerHTML += `<div class="card"><div><span class="tag">${p.tag}</span><img src="${p.img}" onerror="this.outerHTML='<div class=emoji>'+('${p.fb||'🍏'}')+'</div>'" style="width:100%;height:95px;object-fit:cover;border-radius:10px;margin:8px 0;" loading="lazy"><h3>${p.name}</h3>${wBtns}</div><div class="p-row"><span style="font-size:15px;font-weight:800;">₹${price}</span><button onclick="addToCart(${p.id},'${wLabel}',${price})" class="add-btn">+ ADD</button></div></div>`;
-        
-      });
-    }
-    function addToCart(id, weightLabel, price) {
-      const prod = products.find(p => p.id === id), key = `${id}_${weightLabel}`;
-      cart[key] ? cart[key].qty++ : cart[key] = { id, name: prod.name, weightLabel, price, qty: 1 };
-      updateCartUI();
-    }
-    function changeQty(key, d) {
-      if (!cart[key]) return; cart[key].qty += d;
-      if (cart[key].qty <= 0) delete cart[key];
-      updateCartUI(); renderCartItems();
-    }
-        const DEFAULT_PRODUCTS = [
-      { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: WIKI + "Bananas_white_background.jpg?width=300", fb: "🍌", tag: "Fresh" },
-      { id: 2, name: "Elaichi Banana (Yelakki)", cat: "Daily", pricePerKg: 70, unitType: "dozen", img: WIKI + "Baby_bananas.jpg?width=300", fb: "🍌", tag: "Sweet" },
-      { id: 3, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: WIKI + "Red_Apple.jpg?width=300", fb: "🍎", tag: "Bestseller" },
-      { id: 4, name: "Royal Gala Apple", cat: "Daily", pricePerKg: 220, unitType: "weight", img: WIKI + "Gala_apple.jpg?width=300", fb: "🍎", tag: "Crunchy" },
-      { id: 5, name: "Green Granny Smith Apple", cat: "Daily", pricePerKg: 240, unitType: "weight", img: WIKI + "Granny_smith_closeup.jpg?width=300", fb: "🍏", tag: "Imported" },
-      { id: 6, name: "Nagpur Orange (Santra)", cat: "Daily", pricePerKg: 90, unitType: "weight", img: WIKI + "Orange-Whole-%26-Split.jpg?width=300", fb: "🍊", tag: "Juicy" },
-      { id: 7, name: "Sweet Mosambi", cat: "Daily", pricePerKg: 80, unitType: "weight", img: WIKI + "Citrus_limetta.jpg?width=300", fb: "🍋", tag: "Fresh" },
-      { id: 8, name: "Kinnow Mandarin", cat: "Daily", pricePerKg: 85, unitType: "weight", img: WIKI + "Kinnow.jpg?width=300", fb: "🍊", tag: "Sweet" },
-      { id: 9, name: "Bhagwa Pomegranate (Anar)", cat: "Daily", pricePerKg: 150, unitType: "weight", img: WIKI + "Pomegranate_fruit_-_whole_and_piece_with_arils.jpg?width=300", fb: "🍎", tag: "Nashik Special" },
-      { id: 10, name: "Nashik Green Grapes", cat: "Daily", pricePerKg: 80, unitType: "weight", img: WIKI + "Table_grapes_on_white.jpg?width=300", fb: "🍇", tag: "Local Farm" },
-      { id: 11, name: "Nashik Black Grapes", cat: "Daily", pricePerKg: 110, unitType: "weight", img: WIKI + "Black_grapes.jpg?width=300", fb: "🍇", tag: "Seedless" },
-      { id: 12, name: "Fresh Papaya (Papita)", cat: "Daily", pricePerKg: 60, unitType: "weight", img: WIKI + "Papaya_cross_section_BNC.jpg?width=300", fb: "🍈", tag: "Ripe" },
-      { id: 13, name: "Pink Guava (Amrud)", cat: "Daily", pricePerKg: 75, unitType: "weight", img: WIKI + "Guava_ID.jpg?width=300", fb: "🍐", tag: "Fresh" },
-      { id: 14, name: "Pineapple (Ananas)", cat: "Daily", pricePerKg: 80, unitType: "pack", img: WIKI + "Pineapple_and_cross_section.jpg?width=300", fb: "🍍", tag: "Sweet" },
-      { id: 15, name: "Fresh Coconut (Nariyal)", cat: "Daily", pricePerKg: 45, unitType: "pack", img: WIKI + "Coconut_layers.jpg?width=300", fb: "🥥", tag: "Fresh" },
-      { id: 16, name: "Fresh Anjeer (Figs 250g)", cat: "Seasonal", pricePerKg: 140, unitType: "pack", img: WIKI + "Figs_fruit.jpg?width=300", fb: "🟣", tag: "Pune Special" },
-      { id: 17, name: "Dahanu Chikoo (Sapota)", cat: "Seasonal", pricePerKg: 80, unitType: "weight", img: WIKI + "Sapodilla_fruit.jpg?width=300", fb: "🥔", tag: "Sweet & Soft" },
-      { id: 18, name: "Desi Chikoo", cat: "Seasonal", pricePerKg: 65, unitType: "weight", img: WIKI + "Manilkara_zapota_fruit.jpg?width=300", fb: "🥔", tag: "Farm Fresh" },
-      { id: 19, name: "Golden Sitaphal (Custard Apple)", cat: "Seasonal", pricePerKg: 130, unitType: "weight", img: WIKI + "Sugar_apple_with_cross_section.jpg?width=300", fb: "🍏", tag: "Creamy" },
-      { id: 20, name: "Desi Sitaphal", cat: "Seasonal", pricePerKg: 100, unitType: "weight", img: WIKI + "Annona_squamosa_fruit.jpg?width=300", fb: "🍏", tag: "Local" },
-      { id: 21, name: "Shahi Litchi (500g Box)", cat: "Seasonal", pricePerKg: 180, unitType: "pack", img: WIKI + "Lychee_fruits_and_seed.jpg?width=300", fb: "🍒", tag: "Juicy" },
-      { id: 22, name: "Devgad Alphonso (Hapus)", cat: "Seasonal", pricePerKg: 550, unitType: "dozen", img: WIKI + "Alphonso_mango.jpg?width=300", fb: "🥭", tag: "King of Mango" },
-      { id: 23, name: "Kesar Mango", cat: "Seasonal", pricePerKg: 180, unitType: "weight", img: WIKI + "Gir_Kesar_Mango.jpg?width=300", fb: "🥭", tag: "Sweet" },
-      { id: 24, name: "Badami Mango", cat: "Seasonal", pricePerKg: 140, unitType: "weight", img: WIKI + "Mango_and_cross_section_edit.jpg?width=300", fb: "🥭", tag: "Juicy" },
-      { id: 25, name: "Dasheri Mango", cat: "Seasonal", pricePerKg: 150, unitType: "weight", img: WIKI + "Dasheri_mango.jpg?width=300", fb: "🥭", tag: "Aromatic" },
-      { id: 26, name: "Langra Mango", cat: "Seasonal", pricePerKg: 140, unitType: "weight", img: WIKI + "Langra_mango.jpg?width=300", fb: "🥭", tag: "Sweet" },
-      { id: 27, name: "Totapuri Mango (Raw/Kairi)", cat: "Seasonal", pricePerKg: 90, unitType: "weight", img: WIKI + "Totapuri_mango.jpg?width=300", fb: "🥭", tag: "Tangy" },
-      { id: 28, name: "Kiran Watermelon (Tarbooz)", cat: "Seasonal", pricePerKg: 40, unitType: "weight", img: WIKI + "Watermelon_cross_BNC.jpg?width=300", fb: "🍉", tag: "Fresh" },
-      { id: 29, name: "Muskmelon (Kharbooja)", cat: "Seasonal", pricePerKg: 55, unitType: "weight", img: WIKI + "Cantaloupe_and_cross_section.jpg?width=300", fb: "🍈", tag: "Sweet" },
-      { id: 30, name: "Apple Ber (Bor)", cat: "Seasonal", pricePerKg: 70, unitType: "weight", img: WIKI + "Ziziphus_mauritiana_fruits.jpg?width=300", fb: "🍏", tag: "Crunchy" },
-      { id: 31, name: "Black Jamun (250g)", cat: "Seasonal", pricePerKg: 120, unitType: "pack", img: WIKI + "Syzygium_cumini_fruit.jpg?width=300", fb: "🫐", tag: "Seasonal" },
-      { id: 32, name: "Sweet Tamarind (Imli Box)", cat: "Seasonal", pricePerKg: 110, unitType: "pack", img: WIKI + "Tamarind_fruits.jpg?width=300", fb: "🫘", tag: "Imported" },
-      { id: 33, name: "Zespri Green Kiwi (3 Pcs)", cat: "Exotic", pricePerKg: 140, unitType: "pack", img: WIKI + "Kiwi_aka.jpg?width=300", fb: "🥝", tag: "Imported" },
-      { id: 34, name: "Pink Dragon Fruit", cat: "Exotic", pricePerKg: 220, unitType: "weight", img: WIKI + "Pitaya_cross_section_ed2.jpg?width=300", fb: "🐉", tag: "Nashik Farm" },
-      { id: 35, name: "Kalwan Strawberry Box", cat: "Exotic", pricePerKg: 160, unitType: "pack", img: WIKI + "Strawberry_BNC.jpg?width=300", fb: "🍓", tag: "Fresh Box" },
-      { id: 36, name: "Hass Avocado (1 Pc)", cat: "Exotic", pricePerKg: 150, unitType: "pack", img: WIKI + "Avocado_Hass_-_single_and_halved.jpg?width=300", fb: "🥑", tag: "Creamy" },
-      { id: 37, name: "Imported Blueberry Box", cat: "Exotic", pricePerKg: 260, unitType: "pack", img: WIKI + "Blueberries.jpg?width=300", fb: "🫐", tag: "Superfood" },
-      { id: 38, name: "Pear Babugosha (Nashpati)", cat: "Exotic", pricePerKg: 130, unitType: "weight", img: WIKI + "Pear_DS.jpg?width=300", fb: "🍐", tag: "Juicy" },
-      { id: 39, name: "Plum (Aloo Bukhara)", cat: "Exotic", pricePerKg: 190, unitType: "weight", img: WIKI + "Plums_on_white.jpg?width=300", fb: "🍑", tag: "Sweet-Tart" },
-      { id: 40, name: "Kimia Dates (Khajur 500g)", cat: "Exotic", pricePerKg: 240, unitType: "pack", img: WIKI + "Dates_on_white.jpg?width=300", fb: "🌴", tag: "Soft & Sweet" },
-      { id: 41, name: "Medjool Dates (250g)", cat: "Exotic", pricePerKg: 320, unitType: "pack", img: WIKI + "Medjool_dates.jpg?width=300", fb: "🌴", tag: "Royal" },
-      { id: 42, name: "Mixed Fresh Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: WIKI + "Fruit_salad_1.jpg?width=300", fb: "🥗", tag: "Ready to Eat" },
-      { id: 43, name: "Pure Bhagwa Anar Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: WIKI + "Pomegranate_juice.jpg?width=300", fb: "🧃", tag: "100% Natural" },
-      { id: 44, name: "Fresh Mosambi Juice", cat: "Bowls", pricePerKg: 80, unitType: "pack", img: WIKI + "Orange_juice_1.jpg?width=300", fb: "🧃", tag: "No Sugar" }
-    ];
     let products = DEFAULT_PRODUCTS, currentCategory = "All", selectedWeights = {}, cart = {}, lastOrderCount = -1, orderWatchOn = false;
     document.getElementById("displayUpiId").innerText = CONFIG.upiId;
 
@@ -331,65 +236,4 @@
       document.getElementById("billGrandTotal").innerText = itemTotal + delFee;
     }
     function toggleUpiInfo() { document.getElementById("upiBox").classList.toggle("hidden", !document.getElementById("paymentMethod").value.includes("UPI")); }
-    async function placeWhatsAppOrder() {
-      const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
-      if (!n || !p || !a) return alert("Please fill Name, Mobile and Address.");
-      const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
-      if (itemTotal < 149) return alert("Minimum order amount is ₹149. Please add more fresh fruits!");
-      const slot = document.getElementById("deliverySlot").value, pay = document.getElementById("paymentMethod").value;
-      try {
-        const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
-        const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
-        orders.unshift({ time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), name: n, phone: p, addr: a, total: itemTotal + delFee, items: entries.map(i => `${i.name}(${i.weightLabel})x${i.qty}`).join(", "), slot, pay });
-        await fetch(ORDER_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orders: orders.slice(0, 50) }) });
-      } catch (e) {}
-      let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
-      msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${slot}%0A*Pay:* ${pay}`;
-      window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
-    }
-    function openAdminModal() {
-      if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
-      document.getElementById("adminList").innerHTML = products.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding:6px 0;gap:4px;"><span style="flex:1;font-weight:600;">${p.fb||'🍏'} ${p.name}</span><input type="text" id="tag_${i}" value="${p.tag}" style="width:75px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:center;font-size:11px;"><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" style="width:55px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:right;font-weight:700;"></span></div>`).join("");
-      document.getElementById("adminModal").classList.remove("hidden");
-    }
-    function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
-    async function saveAdminRates() {
-      const mKey = prompt("Enter Master Key to Publish:");
-      if (!mKey) return;
-      products.forEach((p, i) => {
-        const v = parseFloat(document.getElementById(`rate_${i}`).value);
-        const t = document.getElementById(`tag_${i}`).value.trim();
-        if (v > 0) p.pricePerKg = v;
-        if (t) p.tag = t;
-      });
-      renderProducts(); closeAdminModal();
-      await fetch(CLOUD_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": mKey }, body: JSON.stringify({ products }) });
-      alert("Live Cloud Rates & Offers Updated for All Customers!");
-    }
-    function ringOrderBell() {
-      try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.2); o.stop(c.currentTime + 1.2); } catch (e) {}
-    }
-    async function checkLiveOrders(showAll) {
-      try {
-        const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
-        const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
-        if (showAll) return alert(orders.length ? orders.slice(0, 8).map((o, i) => `${i+1}. [${o.time}] ${o.name} (${o.phone})\n₹${o.total} | ${o.items}\n📍 ${o.addr}`).join("\n\n") : "Abhi tak koi order nahi aaya hai. Live Order Alert ON hai!");
-        if (lastOrderCount !== -1 && orders.length > lastOrderCount) {
-          const o = orders[0]; ringOrderBell();
-          alert(`🔔 NEW ORDER RECEIVED!\n\n👤 ${o.name} (${o.phone})\n💰 Total: ₹${o.total} (${o.pay})\n🛍️ ${o.items}\n📍 ${o.addr}\n⏰ ${o.slot}`);
-        }
-        lastOrderCount = orders.length;
-      } catch (e) {}
-    }
-    function openOrdersModal() {
-      if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
-      if (!orderWatchOn) { orderWatchOn = true; setInterval(() => checkLiveOrders(false), 10000); }
-      checkLiveOrders(true);
-    }
-    loadCloudRates();
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
-  </script>
-</body>
-</html>
+
