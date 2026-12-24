@@ -129,20 +129,60 @@
     const CLOUD_URL = "https://" + "api.jsonbin.io/v3/b/" + CONFIG.binId;
 
     const DEFAULT_PRODUCTS = [
+        const DEFAULT_PRODUCTS = [
+      // DAILY FRUITS
       { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: "🍌", tag: "Fresh" },
-      { id: 2, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: "🍎", tag: "Bestseller" },
-      { id: 3, name: "Nagpur Orange (Santra)", cat: "Daily", pricePerKg: 90, unitType: "weight", img: "🍊", tag: "Juicy" },
-      { id: 4, name: "Nashik Green Grapes", cat: "Daily", pricePerKg: 80, unitType: "weight", img: "🍇", tag: "Local" },
-      { id: 5, name: "Fresh Papaya (Papita)", cat: "Daily", pricePerKg: 60, unitType: "weight", img: "🍈", tag: "Sweet" },
-      { id: 6, name: "Green Kiwi (3 Pcs)", cat: "Exotic", pricePerKg: 140, unitType: "pack", img: "🥝", tag: "Imported" },
-      { id: 7, name: "Pink Dragon Fruit", cat: "Exotic", pricePerKg: 220, unitType: "weight", img: "🐉", tag: "Superfood" },
-      { id: 8, name: "Strawberry Box", cat: "Exotic", pricePerKg: 180, unitType: "pack", img: "🍓", tag: "Fresh" },
-      { id: 9, name: "Hass Avocado (1 Pc)", cat: "Exotic", pricePerKg: 150, unitType: "pack", img: "🥑", tag: "Creamy" },
-      { id: 10, name: "Alphonso Mango", cat: "Seasonal", pricePerKg: 450, unitType: "dozen", img: "🥭", tag: "Premium" },
-      { id: 11, name: "Sweet Watermelon", cat: "Seasonal", pricePerKg: 40, unitType: "weight", img: "🍉", tag: "Fresh" },
-      { id: 12, name: "Mixed Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: "🥗", tag: "Ready" },
-      { id: 13, name: "Pomegranate Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: "🧃", tag: "Pure" }
+      { id: 2, name: "Elaichi Banana (Yelakki)", cat: "Daily", pricePerKg: 70, unitType: "dozen", img: "🍌", tag: "Sweet" },
+      { id: 3, name: "Kashmiri Apple (Seb)", cat: "Daily", pricePerKg: 160, unitType: "weight", img: "🍎", tag: "Bestseller" },
+      { id: 4, name: "Royal Gala Apple", cat: "Daily", pricePerKg: 220, unitType: "weight", img: "🍎", tag: "Crunchy" },
+      { id: 5, name: "Green Granny Smith Apple", cat: "Daily", pricePerKg: 240, unitType: "weight", img: "🍏", tag: "Imported" },
+      { id: 6, name: "Nagpur Orange (Santra)", cat: "Daily", pricePerKg: 90, unitType: "weight", img: "🍊", tag: "Juicy" },
+      { id: 7, name: "Sweet Mosambi", cat: "Daily", pricePerKg: 80, unitType: "weight", img: "🍋", tag: "Fresh" },
+      { id: 8, name: "Kinnow Mandarin", cat: "Daily", pricePerKg: 85, unitType: "weight", img: "🍊", tag: "Sweet" },
+      { id: 9, name: "Bhagwa Pomegranate (Anar)", cat: "Daily", pricePerKg: 150, unitType: "weight", img: "🍎", tag: "Nashik Special" },
+      { id: 10, name: "Nashik Green Grapes", cat: "Daily", pricePerKg: 80, unitType: "weight", img: "🍇", tag: "Local Farm" },
+      { id: 11, name: "Nashik Black Grapes", cat: "Daily", pricePerKg: 110, unitType: "weight", img: "🍇", tag: "Seedless" },
+      { id: 12, name: "Fresh Papaya (Papita)", cat: "Daily", pricePerKg: 60, unitType: "weight", img: "🍈", tag: "Ripe" },
+      { id: 13, name: "Pink Guava (Amrud)", cat: "Daily", pricePerKg: 75, unitType: "weight", img: "🍐", tag: "Fresh" },
+      { id: 14, name: "Pineapple (Ananas)", cat: "Daily", pricePerKg: 80, unitType: "pack", img: "🍍", tag: "Sweet" },
+      { id: 15, name: "Fresh Coconut (Nariyal)", cat: "Daily", pricePerKg: 45, unitType: "pack", img: "🥥", tag: "Fresh" },
+
+      // SEASONAL & SPECIAL (ANJEER, CHIKOO, SITAPHAL, LITCHI, MANGO)
+      { id: 16, name: "Fresh Anjeer (Figs 250g)", cat: "Seasonal", pricePerKg: 140, unitType: "pack", img: "🟣", tag: "Pune Special" },
+      { id: 17, name: "Dahanu Chikoo (Sapota)", cat: "Seasonal", pricePerKg: 80, unitType: "weight", img: "🥔", tag: "Sweet & Soft" },
+      { id: 18, name: "Desi Chikoo", cat: "Seasonal", pricePerKg: 65, unitType: "weight", img: "🥔", tag: "Farm Fresh" },
+      { id: 19, name: "Golden Sitaphal (Custard Apple)", cat: "Seasonal", pricePerKg: 130, unitType: "weight", img: "🍏", tag: "Creamy" },
+      { id: 20, name: "Desi Sitaphal", cat: "Seasonal", pricePerKg: 100, unitType: "weight", img: "🍏", tag: "Local" },
+      { id: 21, name: "Shahi Litchi (500g Box)", cat: "Seasonal", pricePerKg: 180, unitType: "pack", img: "🍒", tag: "Juicy" },
+      { id: 22, name: "Devgad Alphonso (Hapus)", cat: "Seasonal", pricePerKg: 550, unitType: "dozen", img: "🥭", tag: "King of Mango" },
+      { id: 23, name: "Kesar Mango", cat: "Seasonal", pricePerKg: 180, unitType: "weight", img: "🥭", tag: "Sweet" },
+      { id: 24, name: "Badami Mango", cat: "Seasonal", pricePerKg: 140, unitType: "weight", img: "🥭", tag: "Juicy" },
+      { id: 25, name: "Dasheri Mango", cat: "Seasonal", pricePerKg: 150, unitType: "weight", img: "🥭", tag: "Aromatic" },
+      { id: 26, name: "Langra Mango", cat: "Seasonal", pricePerKg: 140, unitType: "weight", img: "🥭", tag: "Sweet" },
+      { id: 27, name: "Totapuri Mango (Raw/Kairi)", cat: "Seasonal", pricePerKg: 90, unitType: "weight", img: "🥭", tag: "Tangy" },
+      { id: 28, name: "Kiran Watermelon (Tarbooz)", cat: "Seasonal", pricePerKg: 40, unitType: "weight", img: "🍉", tag: "Fresh" },
+      { id: 29, name: "Muskmelon (Kharbooja)", cat: "Seasonal", pricePerKg: 55, unitType: "weight", img: "🍈", tag: "Sweet" },
+      { id: 30, name: "Apple Ber (Bor)", cat: "Seasonal", pricePerKg: 70, unitType: "weight", img: "🍏", tag: "Crunchy" },
+      { id: 31, name: "Black Jamun (250g)", cat: "Seasonal", pricePerKg: 120, unitType: "pack", img: "🫐", tag: "Seasonal" },
+      { id: 32, name: "Sweet Tamarind (Imli Box)", cat: "Seasonal", pricePerKg: 110, unitType: "pack", img: "🫘", tag: "Imported" },
+
+      // EXOTIC, KHAJUR & IMPORTED
+      { id: 33, name: "Zespri Green Kiwi (3 Pcs)", cat: "Exotic", pricePerKg: 140, unitType: "pack", img: "🥝", tag: "Imported" },
+      { id: 34, name: "Pink Dragon Fruit", cat: "Exotic", pricePerKg: 220, unitType: "weight", img: "🐉", tag: "Nashik Farm" },
+      { id: 35, name: "Kalwan Strawberry Box", cat: "Exotic", pricePerKg: 160, unitType: "pack", img: "🍓", tag: "Fresh Box" },
+      { id: 36, name: "Hass Avocado (1 Pc)", cat: "Exotic", pricePerKg: 150, unitType: "pack", img: "🥑", tag: "Creamy" },
+      { id: 37, name: "Imported Blueberry Box", cat: "Exotic", pricePerKg: 260, unitType: "pack", img: "🫐", tag: "Superfood" },
+      { id: 38, name: "Pear Babugosha (Nashpati)", cat: "Exotic", pricePerKg: 130, unitType: "weight", img: "🍐", tag: "Juicy" },
+      { id: 39, name: "Plum (Aloo Bukhara)", cat: "Exotic", pricePerKg: 190, unitType: "weight", img: "🍑", tag: "Sweet-Tart" },
+      { id: 40, name: "Kimia Dates (Khajur 500g)", cat: "Exotic", pricePerKg: 240, unitType: "pack", img: "🌴", tag: "Soft & Sweet" },
+      { id: 41, name: "Medjool Dates (250g)", cat: "Exotic", pricePerKg: 320, unitType: "pack", img: "🌴", tag: "Royal" },
+
+      // CUT BOWLS & JUICES
+      { id: 42, name: "Mixed Fresh Fruit Bowl", cat: "Bowls", pricePerKg: 99, unitType: "pack", img: "🥗", tag: "Ready to Eat" },
+      { id: 43, name: "Pure Bhagwa Anar Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: "🧃", tag: "100% Natural" },
+      { id: 44, name: "Fresh Mosambi Juice", cat: "Bowls", pricePerKg: 80, unitType: "pack", img: "🧃", tag: "No Sugar" }
     ];
+
 
     let products = DEFAULT_PRODUCTS, currentCategory = "All", selectedWeights = {}, cart = {};
     document.getElementById("displayUpiId").innerText = CONFIG.upiId;
