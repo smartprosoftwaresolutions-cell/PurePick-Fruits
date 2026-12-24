@@ -280,7 +280,43 @@
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
         document.addEventListener('contextmenu', e => e.preventDefault());
     if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
-    
+        const ORDER_URL = "https://" + "api.jsonbin.io/v3/b/6b2d260c27a63f3294d82fac";
+    let lastOrderCount = -1, orderWatchOn = false;
+    const origPlaceOrder = placeWhatsAppOrder;
+    placeWhatsAppOrder = async function() {
+      const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
+      const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0);
+      if (n && p && a && itemTotal >= 149) {
+        try {
+          const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
+          const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
+          orders.unshift({ time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), name: n, phone: p, addr: a, total: itemTotal + (itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge), items: entries.map(i => `${i.name}(${i.weightLabel})x${i.qty}`).join(", "), slot: document.getElementById("deliverySlot").value, pay: document.getElementById("paymentMethod").value });
+          await fetch(ORDER_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orders: orders.slice(0, 50) }) });
+        } catch (e) {}
+      }
+      origPlaceOrder();
+    };
+    function ringOrderBell() {
+      try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.2); o.stop(c.currentTime + 1.2); } catch (e) {}
+    }
+    async function checkLiveOrders(showAll) {
+      try {
+        const r = await fetch(ORDER_URL + "/latest"); const d = await r.json();
+        const orders = (d.record && Array.isArray(d.record.orders)) ? d.record.orders : [];
+        if (showAll) return alert(orders.length ? orders.slice(0, 8).map((o, i) => `${i+1}. [${o.time}] ${o.name} (${o.phone})\n₹${o.total} | ${o.items}\n📍 ${o.addr}`).join("\n\n") : "Abhi tak koi order nahi aaya hai. Live Alert ON hai!");
+        if (lastOrderCount !== -1 && orders.length > lastOrderCount) {
+          const o = orders[0]; ringOrderBell();
+          alert(`🔔 NEW ORDER RECEIVED!\n\n👤 ${o.name} (${o.phone})\n💰 Total: ₹${o.total} (${o.pay})\n🛍️ ${o.items}\n📍 ${o.addr}\n⏰ ${o.slot}`);
+        }
+        lastOrderCount = orders.length;
+      } catch (e) {}
+    }
+    function openOrdersModal() {
+      if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
+      if (!orderWatchOn) { orderWatchOn = true; setInterval(() => checkLiveOrders(false), 10000); }
+      checkLiveOrders(true);
+    }
+
   </script>
 </body>
 </html>
