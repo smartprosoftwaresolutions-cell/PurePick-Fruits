@@ -183,20 +183,18 @@
       { id: 43, name: "Pure Bhagwa Anar Juice", cat: "Bowls", pricePerKg: 110, unitType: "pack", img: "🧃", tag: "100% Natural" },
       { id: 44, name: "Fresh Mosambi Juice", cat: "Bowls", pricePerKg: 80, unitType: "pack", img: "🧃", tag: "No Sugar" }
     ];
-
-
     let products = DEFAULT_PRODUCTS, currentCategory = "All", selectedWeights = {}, cart = {};
     document.getElementById("displayUpiId").innerText = CONFIG.upiId;
 
     async function loadCloudRates() {
-      if (CONFIG.binId.includes("APNI_")) return renderProducts();
       try {
-        const res = await fetch(CLOUD_URL + "/latest", { headers: { "X-Master-Key": CONFIG.apiKey } });
+        const res = await fetch(CLOUD_URL + "/latest", { headers: { "X-Access-Key": CONFIG.apiKey } });
         const data = await res.json();
         if (data.record && Array.isArray(data.record.products)) products = data.record.products;
       } catch (e) {}
       renderProducts();
     }
+
     function setCategory(cat, el) {
       currentCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
@@ -250,17 +248,20 @@
       const n = document.getElementById("custName").value.trim(), p = document.getElementById("custPhone").value.trim(), a = document.getElementById("custAddress").value.trim();
       if (!n || !p || !a) return alert("Please fill Name, Mobile and Address.");
       const entries = Object.values(cart), itemTotal = entries.reduce((s, i) => s + i.price * i.qty, 0), delFee = itemTotal >= CONFIG.freeDeliveryMin ? 0 : CONFIG.deliveryCharge;
+      if (itemTotal < 149) return alert("Minimum order amount is ₹149. Please add more fresh fruits!");
       let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
       msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${document.getElementById("deliverySlot").value}%0A*Pay:* ${document.getElementById("paymentMethod").value}`;
       window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
     }
     function openAdminModal() {
-      if (prompt("Admin PIN (Default: 1234):") !== CONFIG.adminPin) return;
+      if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
       document.getElementById("adminList").innerHTML = products.map((p, i) => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding:6px 0;gap:4px;"><span style="flex:1;font-weight:600;">${p.img} ${p.name}</span><input type="text" id="tag_${i}" value="${p.tag}" style="width:75px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:center;font-size:11px;"><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" style="width:55px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:right;font-weight:700;"></span></div>`).join("");
       document.getElementById("adminModal").classList.remove("hidden");
     }
     function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
     async function saveAdminRates() {
+      const mKey = prompt("Enter Master Key to Publish:");
+      if (!mKey) return;
       products.forEach((p, i) => {
         const v = parseFloat(document.getElementById(`rate_${i}`).value);
         const t = document.getElementById(`tag_${i}`).value.trim();
@@ -268,19 +269,18 @@
         if (t) p.tag = t;
       });
       renderProducts(); closeAdminModal();
-      if (!CONFIG.binId.includes("APNI_")) {
-        await fetch(CLOUD_URL, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json", "X-Master-Key": CONFIG.apiKey },
-          body: JSON.stringify({ products })
-        });
-      }
+      await fetch(CLOUD_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "X-Master-Key": mKey },
+        body: JSON.stringify({ products })
+      });
       alert("Live Cloud Rates & Offers Updated for All Customers!");
     }
     loadCloudRates();
-        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-
-    
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   </script>
 </body>
 </html>
+
+
+    
