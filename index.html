@@ -279,9 +279,13 @@
     }
     loadCloudRates();
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
+    
   </script>
 </body>
 </html>
+
 
 
     
