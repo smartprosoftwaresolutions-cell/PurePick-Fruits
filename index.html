@@ -110,7 +110,9 @@
         <h2 style="font-size:16px;">⚙️ Live Rates & Offers</h2>
         <button onclick="closeAdminModal()" style="border:none;background:#f1f5f9;width:28px;height:28px;border-radius:50%;font-weight:800;">✕</button>
       </div>
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:8px;border-radius:10px;margin-top:8px;"><p style="font-size:11px;font-weight:800;color:#166534;margin-bottom:4px;">➕ Add New Fruit / Product</p><div style="display:flex;gap:4px;"><input type="text" id="newPName" placeholder="Fruit Name *" style="width:65%;padding:6px;font-size:11px;margin:0;"><input type="number" id="newPRate" placeholder="₹ Rate *" style="width:35%;padding:6px;font-size:11px;margin:0;"></div><div style="display:flex;gap:4px;margin-top:4px;"><select id="newPCat" style="width:45%;padding:6px;font-size:11px;margin:0;"><option value="Daily">Daily</option><option value="Seasonal">Seasonal</option><option value="Exotic">Exotic</option><option value="Bowls">Bowls</option></select><select id="newPUnit" style="width:55%;padding:6px;font-size:11px;margin:0;"><option value="weight">250g/500g/1kg</option><option value="dozen">1 Dozen</option><option value="pack">1 Pack/Box</option></select></div><button onclick="addNewProduct()" style="width:100%;background:#059669;color:#fff;border:none;padding:7px;border-radius:8px;font-size:11px;font-weight:700;margin-top:6px;">+ Add to List (Then Publish Below)</button></div>
       <div id="adminList" style="margin:10px 0;"></div>
+
       <button onclick="saveAdminRates()" class="green-btn" style="background:#059669;">☁️ Save & Publish Live</button>
     </div>
   </div>
@@ -277,6 +279,13 @@
       document.getElementById("adminList").innerHTML = products.map((p, i) => `<div style="border-bottom:1px solid #e2e8f0;padding:8px 0;font-size:12px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span style="flex:1;font-weight:700;">${p.fb||'🍏'} ${p.name}</span><label style="font-size:11px;color:#dc2626;font-weight:700;display:flex;align-items:center;gap:3px;"><input type="checkbox" id="out_${i}" ${p.out?'checked':''} style="width:auto;margin:0;">Out</label><span>₹<input type="number" id="rate_${i}" value="${p.pricePerKg}" style="width:52px;border:1px solid #cbd5e1;border-radius:6px;padding:4px;text-align:right;font-weight:700;margin:0;"></span></div><div style="display:flex;gap:4px;margin-top:5px;align-items:center;"><input type="text" id="tag_${i}" value="${p.tag}" placeholder="Tag" style="width:32%;border:1px solid #cbd5e1;border-radius:6px;padding:4px;font-size:11px;margin:0;"><input type="text" id="img_${i}" value="${p.img}" placeholder="Photo" style="width:42%;border:1px solid #cbd5e1;border-radius:6px;padding:4px;font-size:11px;margin:0;"><label style="width:26%;background:#059669;color:#fff;text-align:center;padding:5px 2px;border-radius:6px;font-size:10px;font-weight:700;">📷 Gallery<input type="file" accept="image/*" onchange="pickPhoto(${i},this)" style="display:none;"></label></div></div>`).join("");
       document.getElementById("adminModal").classList.remove("hidden");
     }
+        function addNewProduct() {
+      const n = document.getElementById("newPName").value.trim(), r = parseFloat(document.getElementById("newPRate").value);
+      if (!n || !(r > 0)) return alert("Enter Fruit Name and Rate!");
+      products.unshift({ id: Date.now(), name: n, cat: document.getElementById("newPCat").value, pricePerKg: r, unitType: document.getElementById("newPUnit").value, img: "purepick.png", fb: "🍏", tag: "New" });
+      openAdminModal(); alert("Added at top! Ab iski Gallery photo chun kar 'Save & Publish Live' dabayein.");
+    }
+
     function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
     async function saveAdminRates() {
       const mKey = prompt("Enter Master Key to Publish:");
@@ -321,7 +330,8 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister()));
     
     document.addEventListener('contextmenu', e => e.preventDefault());
-    if (location.hostname && !location.hostname.includes('smartprosoftwaresolutions-cell.github.io')) document.body.innerHTML = '';
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    
   </script>
 </body>
 </html>
