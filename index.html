@@ -255,7 +255,7 @@
       msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${slot}%0A*Pay:* ${pay}`;
       window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
     }
-    function openAdminModal() {
+    
     function pickPhoto(i, el) {
       const f = el.files[0]; if (!f) return;
       const r = new FileReader();
@@ -295,7 +295,7 @@
       alert("Live Rates, Photos & Stock Status Updated for All Customers!");
     }
 
-    }
+    
 
     function ringOrderBell() {
       try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 1.2); o.stop(c.currentTime + 1.2); } catch (e) {}
