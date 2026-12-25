@@ -327,7 +327,7 @@
       checkLiveOrders(true);
     }
     loadCloudRates();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister()));
+    
     
     document.addEventListener('contextmenu', e => e.preventDefault());
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
