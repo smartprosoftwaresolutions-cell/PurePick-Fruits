@@ -260,23 +260,23 @@
       msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${slot}%0A*Pay:* ${pay}`;
       window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
     }
-        function pickPhoto(i, el) {
+            async function pickPhoto(i, el) {
       const f = el.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement("canvas"), s = Math.min(1, 260 / Math.max(img.width, img.height));
-          c.width = img.width * s; c.height = img.height * s;
-          const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
-          ctx.drawImage(img, 0, 0, c.width, c.height);
-          document.getElementById(`img_${i}`).value = c.toDataURL("image/jpeg", 0.72);
-          alert("✅ HD Photo Ready! Ab niche 'Save & Publish Live' dabakar Master Key dalein.");
-        };
-        img.src = e.target.result;
-      };
-      r.readAsDataURL(f);
+      const fd = new FormData();
+      fd.append("file", f);
+      fd.append("upload_preset", "purepick_upload");
+      alert("⏳ HD Photo Upload ho rahi hai, 3 second rukein...");
+                const u = "https://api." + "cloudinary" + ".com/v1_1/" + "wcmcu4kb/image/upload";
+      const res = await fetch(u, { method: "POST", body: fd });
+              
+              
+      const data = await res.json();
+      if (data.secure_url) {
+        document.getElementById(`img_${i}`).value = data.secure_url;
+        alert("✅ HD Photo Ready! Ab niche 'Save & Publish Live' dabayein.");
+      } else { alert("❌ Upload Error! Preset name 'purepick_upload' Unsigned check karein."); }
     }
+
 
     function openAdminModal() {
       if (prompt("Admin PIN:") !== CONFIG.adminPin) return;
