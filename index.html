@@ -300,7 +300,9 @@
         const im = document.getElementById(`img_${i}`).value.trim();
         if (v > 0) p.pricePerKg = v;
         if (t) p.tag = t;
-        if (im) p.img = im;
+        if (im && !im.startsWith("data:")) p.img = im;
+if (p.img && p.img.startsWith("data:")) p.img = "purepick.png";
+        
         p.out = document.getElementById(`out_${i}`).checked;
       });
       const res = await fetch(CLOUD_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": mKey.trim() }, body: JSON.stringify({ products }) });
