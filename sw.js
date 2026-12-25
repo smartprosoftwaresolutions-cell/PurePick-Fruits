@@ -1,1 +1,2 @@
-self.addEventListener('fetch', function(event) {});
+const CACHE_NAME = "purepick-v99";
+
