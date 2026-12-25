@@ -128,7 +128,9 @@
     };
     const CLOUD_URL = "https://" + "api.jsonbin.io/v3/b/" + CONFIG.binId;
     const ORDER_URL = "https://" + "api.jsonbin.io/v3/b/6b2d260c27a63f3294d82fac";
-    const WIKI = "https://" + "commons.wikimedia.org/wiki/Special:FilePath/";
+      const WIKI = "https://" + "wsrv.nl/?url=commons.wikimedia.org/wiki/Special:FilePath/";
+    
+    
 
     const DEFAULT_PRODUCTS = [
       { id: 1, name: "Robusta Banana (Kela)", cat: "Daily", pricePerKg: 50, unitType: "dozen", img: WIKI + "Bananas_white_background.jpg?width=300", fb: "🍌", tag: "Fresh" },
@@ -287,7 +289,7 @@
     }
 
     function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
-    async function saveAdminRates() {
+      async function saveAdminRates() {
       const mKey = prompt("Enter Master Key to Publish:");
       if (!mKey) return;
       products.forEach((p, i) => {
@@ -299,9 +301,9 @@
         if (im) p.img = im;
         p.out = document.getElementById(`out_${i}`).checked;
       });
-      renderProducts(); closeAdminModal();
-      await fetch(CLOUD_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": mKey }, body: JSON.stringify({ products }) });
-      alert("Live Rates, Photos & Stock Status Updated for All Customers!");
+      const res = await fetch(CLOUD_URL, { method: "PUT", headers: { "Content-Type": "application/json", "X-Master-Key": mKey.trim() }, body: JSON.stringify({ products }) });
+      if (res.ok) { renderProducts(); closeAdminModal(); alert("✅ 100% Saved! Ab yeh photo hamesha rahegi."); }
+      else { alert("❌ Save Failed! Master Key ya Photo size check karein."); }
     }
 
     
