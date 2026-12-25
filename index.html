@@ -264,10 +264,10 @@
       r.onload = e => {
         const img = new Image();
         img.onload = () => {
-          const c = document.createElement("canvas"), s = Math.min(1, 220 / img.width);
+          const c = document.createElement("canvas"), s = Math.min(1, 140 / img.width);
           c.width = img.width * s; c.height = img.height * s;
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          document.getElementById(`img_${i}`).value = c.toDataURL("image/jpeg", 0.65);
+          document.getElementById(`img_${i}`).value = c.toDataURL("image/jpeg", 0.45);
           alert("Photo Selected! Ab niche 'Save & Publish Live' dabayein.");
         };
         img.src = e.target.result;
