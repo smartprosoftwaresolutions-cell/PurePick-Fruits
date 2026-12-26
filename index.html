@@ -186,7 +186,8 @@
 
     async function loadCloudRates() {
       try {
-        const res = await fetch(CLOUD_URL + "/latest", { headers: { "X-Access-Key": CONFIG.apiKey } });
+                const res = await fetch(CLOUD_URL, { cache: "no-store" });
+        
         const data = await res.json();
         if (data.record && Array.isArray(data.record.products)) products = data.record.products;
       } catch (e) {}
