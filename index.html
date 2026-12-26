@@ -186,7 +186,8 @@
 
     async function loadCloudRates() {
       try {
-                        const res = await fetch(CLOUD_URL, { cache: "no-store", headers: { "$2a$10$mWTnRMHbZkhP9M5rnGBBMe2cPsPKLDgCDc/e18peRZpUhfIQcH2VG" } });
+              const res = await fetch(CLOUD_URL, { cache: "no-store", headers: { "X-Access-Key": "$2a$10$mWTnRMHbZkhP9M5rnGBBMe2cPsPKLDgCDc/e18peRZpUhfIQcH2VG" } });
+        
         
         
         const data = await res.json();
