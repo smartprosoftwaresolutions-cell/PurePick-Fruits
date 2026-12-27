@@ -342,17 +342,13 @@ if (p.img && p.img.startsWith("data:")) p.img = "purepick.png";
     
     document.addEventListener('contextmenu', e => e.preventDefault());
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-      let tapCount = 0;
+    let tapCount = 0;
     function unlockAdmin() {
       tapCount++;
-      if (tapCount >= 3) { document.getElementById("adminBtns").style.display = "flex"; alert("🔓 Owner Mode Unlocked!"); }
-      setTimeout(() => tapCount = 0, 1500);
-    }
-    if (location.search.includes("admin=1")) document.getElementById("adminBtns").style.display = "flex";
-       let tapCount = 0;
-    function unlockAdmin() {
-      tapCount++;
-      if (tapCount >= 3) { document.getElementById("adminBtns").style.display = "flex"; alert("🔓 Owner Mode Unlocked!"); }
+      if (tapCount >= 3) {
+        document.getElementById("adminBtns").style.display = "flex";
+        alert("🔓 Owner Mode Unlocked!");
+      }
       setTimeout(() => tapCount = 0, 1500);
     }
     document.getElementById("searchInput").addEventListener("input", e => {
@@ -362,6 +358,7 @@ if (p.img && p.img.startsWith("data:")) p.img = "purepick.png";
         alert("🔓 Owner Mode Unlocked!");
       }
     });
+
  
   </script>
 </body>
