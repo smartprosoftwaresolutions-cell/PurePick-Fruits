@@ -124,7 +124,7 @@
       upiId: "8087868607@ybl",
       freeDeliveryMin: 249,
       deliveryCharge: 30,
-      adminPin: "7574",
+      adminPin: "0393",
       binId: "6b2d3daf20bef432c743825a",
       apiKey: "$2a$10$mWTn8R6tL2vX9qP4kY7zNu3eB1cM5wQ8rT0yU2iO4pA6sD8fG0hJ2"
     };
@@ -261,6 +261,8 @@
         orders.unshift({ time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), name: n, phone: p, addr: a, total: itemTotal + delFee, items: entries.map(i => `${i.name}(${i.weightLabel})x${i.qty}`).join(", "), slot, pay });
         await fetch(ORDER_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orders: orders.slice(0, 50) }) });
       } catch (e) {}
+            localStorage.setItem("purepick_last_order", JSON.stringify(cart));
+      
       let msg = `*🍏 NEW ORDER - PUREPICK FRUITS*%0A------------------%0A` + entries.map((i, x) => `${x+1}. ${i.name} (${i.weightLabel}) x ${i.qty} = ₹${i.price*i.qty}`).join("%0A");
       msg += `%0A------------------%0ATotal: *₹${itemTotal+delFee}* (${delFee===0?'Free Del':'Inc ₹'+delFee+' Del'})%0A*Name:* ${n} (${p})%0A*Address:* ${a}%0A*Slot:* ${slot}%0A*Pay:* ${pay}`;
       window.open('https://' + 'wa.me/' + CONFIG.whatsappNumber + '?text=' + msg, '_blank');
@@ -342,13 +344,10 @@ if (p.img && p.img.startsWith("data:")) p.img = "purepick.png";
     
     document.addEventListener('contextmenu', e => e.preventDefault());
         if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-    let tapCount = 0;
+        let tapCount = 0;
     function unlockAdmin() {
       tapCount++;
-      if (tapCount >= 3) {
-        document.getElementById("adminBtns").style.display = "flex";
-        alert("🔓 Owner Mode Unlocked!");
-      }
+      if (tapCount >= 3) { document.getElementById("adminBtns").style.display = "flex"; alert("🔓 Owner Mode Unlocked!"); }
       setTimeout(() => tapCount = 0, 1500);
     }
     document.getElementById("searchInput").addEventListener("input", e => {
@@ -357,6 +356,15 @@ if (p.img && p.img.startsWith("data:")) p.img = "purepick.png";
         e.target.value = "";
         alert("🔓 Owner Mode Unlocked!");
       }
+    });
+    function repeatLastOrder() {
+      const saved = JSON.parse(localStorage.getItem("purepick_last_order") || "{}");
+      if (!Object.keys(saved).length) return alert("Abhi tak koi pichla order nahi hai!");
+      cart = saved; updateCartUI(); openCartModal();
+    }
+    const bar = document.getElementById("catBar");
+    if (bar) bar.innerHTML += `<button onclick="repeatLastOrder()" class="cat-btn" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">🔁 Repeat Order</button>`;
+
     });
 
  
