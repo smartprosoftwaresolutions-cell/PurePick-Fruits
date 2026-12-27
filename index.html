@@ -349,7 +349,20 @@ if (p.img && p.img.startsWith("data:")) p.img = "purepick.png";
       setTimeout(() => tapCount = 0, 1500);
     }
     if (location.search.includes("admin=1")) document.getElementById("adminBtns").style.display = "flex";
-    
+       let tapCount = 0;
+    function unlockAdmin() {
+      tapCount++;
+      if (tapCount >= 3) { document.getElementById("adminBtns").style.display = "flex"; alert("🔓 Owner Mode Unlocked!"); }
+      setTimeout(() => tapCount = 0, 1500);
+    }
+    document.getElementById("searchInput").addEventListener("input", e => {
+      if (e.target.value.trim().toLowerCase() === "admin99") {
+        document.getElementById("adminBtns").style.display = "flex";
+        e.target.value = "";
+        alert("🔓 Owner Mode Unlocked!");
+      }
+    });
+ 
   </script>
 </body>
 </html>
